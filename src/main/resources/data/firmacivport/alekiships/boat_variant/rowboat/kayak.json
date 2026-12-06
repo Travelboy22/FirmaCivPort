@@ -1,0 +1,14 @@
+{
+  "material": "firmacivport:kayak",
+  "texture": "firmacivport:entity/watercraft/kayak",
+  "loot_table": "minecraft:empty",
+  "repair_material": [
+    {
+      "repair_ingredient": {
+        "item": "firmacivport:large_waterproof_hide"
+      },
+      "repair_amount": 10.0,
+      "repair_sound": "minecraft:block.wool.place"
+    }
+  ]
+}

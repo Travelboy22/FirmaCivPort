@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:mangrove",
+  "loot_table": "firmacivport:entities/sloop_construction/mangrove",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.mangrove"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/mangrove"
+}

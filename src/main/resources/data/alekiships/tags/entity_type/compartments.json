@@ -2,7 +2,7 @@
   "__comment__": "This file was automatically created by mcresources",
   "replace": false,
   "values": [
-    "firmaciv:compartment_tfc_chest",
-    "firmaciv:compartment_tfc_barrel"
+    "firmacivport:compartment_tfc_chest",
+    "firmacivport:compartment_tfc_barrel"
   ]
 }

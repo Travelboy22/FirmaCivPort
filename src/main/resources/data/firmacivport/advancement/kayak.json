@@ -1,0 +1,38 @@
+{
+  "parent": "tfc:story/saw",
+  "criteria": {
+    "kayak": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "firmacivport:kayak"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "firmacivport:kayak"
+    },
+    "title": {
+      "translate": "firmacivport.advancements.kayak.title"
+    },
+    "description": {
+      "translate": "firmacivport.advancements.kayak.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "tfc:textures/block/rock/mossy_cobble/diorite.png"
+  },
+  "requirements": [
+    [
+      "kayak"
+    ]
+  ]
+}

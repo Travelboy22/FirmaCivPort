@@ -2,7 +2,7 @@
   "__comment__": "This file was automatically created by mcresources",
   "replace": false,
   "values": [
-    "#firmaciv:chests",
+    "#firmacivport:chests",
     "#tfc:anvils",
     "#tfc:barrels",
     "#tfc:fired_large_vessels"

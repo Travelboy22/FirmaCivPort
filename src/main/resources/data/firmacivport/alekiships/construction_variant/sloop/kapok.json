@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:kapok",
+  "loot_table": "firmacivport:entities/sloop_construction/kapok",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.kapok"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/kapok"
+}

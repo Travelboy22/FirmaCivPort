@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "firmacivport:item/nav_clock/nav_clock_12"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:douglas_fir",
+  "loot_table": "firmacivport:entities/sloop_construction/douglas_fir",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.douglas_fir"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/douglas_fir"
+}

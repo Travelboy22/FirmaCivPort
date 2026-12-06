@@ -1,0 +1,38 @@
+{
+  "parent": "firmacivport:kayak",
+  "criteria": {
+    "kayak_paddle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "firmacivport:kayak_paddle"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "firmacivport:kayak_paddle"
+    },
+    "title": {
+      "translate": "firmacivport.advancements.kayak_paddle.title"
+    },
+    "description": {
+      "translate": "firmacivport.advancements.kayak_paddle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "tfc:textures/block/rock/mossy_cobble/diorite.png"
+  },
+  "requirements": [
+    [
+      "kayak_paddle"
+    ]
+  ]
+}

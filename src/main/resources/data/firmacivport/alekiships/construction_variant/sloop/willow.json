@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:willow",
+  "loot_table": "firmacivport:entities/sloop_construction/willow",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.willow"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/willow"
+}

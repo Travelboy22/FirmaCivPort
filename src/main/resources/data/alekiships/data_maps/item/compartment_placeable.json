@@ -1,13 +1,13 @@
 {
   "values": {
-    "#firmaciv:chests": {
-      "type": "firmaciv:chest"
+    "#firmacivport:chests": {
+      "type": "firmacivport:chest"
     },
     "#tfc:barrels": {
-      "type": "firmaciv:barrel"
+      "type": "firmacivport:barrel"
     },
     "#tfc:fired_large_vessels": {
-      "type": "firmaciv:large_vessel"
+      "type": "firmacivport:large_vessel"
     }
   }
 }

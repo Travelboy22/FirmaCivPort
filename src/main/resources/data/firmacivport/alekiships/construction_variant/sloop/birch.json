@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:birch",
+  "loot_table": "firmacivport:entities/sloop_construction/birch",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.birch"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/birch"
+}

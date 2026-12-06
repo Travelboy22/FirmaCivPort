@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:oak",
+  "loot_table": "firmacivport:entities/sloop_construction/oak",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.oak"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/oak"
+}

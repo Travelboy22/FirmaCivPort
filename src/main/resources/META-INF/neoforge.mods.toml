@@ -1,51 +1,56 @@
-
 modLoader="javafml"
 loaderVersion="[4,)"
 license="MIT"
-[[mods]]
-modId="firmaciv"
-version="${version}"
-displayName="Firma: Civilization"
-logoFile="icon.png"
-authors="alekiponi"
-credits = "Contributors: alekiponi, Traister101, EERussianGuy"
-description='''
-Firma: Civilization is an addon/expansion for TerraFirmaCraft focusing on key, civilization-building technologies missing from the base mod.
 
+[[mods]]
+modId="firmacivport"
+version="${version}"
+displayName="Firma: Civilization (Unofficial Port)"
+logoFile="icon.png"
+authors="alekiponi (original mod), izharus (first 1.21.1 port), Travelboy22 (this port)"
+credits="Firma: Civilization and aleki's Nifty Ships by alekiponi, with Traister101 and EERussianGuy. First 1.21.1 port by izharus. MIT licensed, Copyright (c) 2022 Hyper Dash."
+displayURL="https://gitlab.com/alekiponi1/FirmaCiv"
+description='''
+Unofficial NeoForge 1.21.1 port of Firma: Civilization for TerraFirmaCraft 4.2: dugout canoes, kayaks, rowboats and sloops, sails driven by TFC's wind, anchors, cleats, cannons and navigation instruments.
+
+Includes aleki's Nifty Ships ${alekiships_version} (built from its dev/1.21 source).
 '''
-[[dependencies.firmaciv]]
-    modId="neoforge" #mandatory
-    # Does this dependency have to exist - if not, ordering below must be specified
-    type="required" #mandatory
-    # The version range of the dependency
-    versionRange="[21.1.234,)" #mandatory
-    # An ordering relationship for the dependency - BEFORE or AFTER required if the relationship is not mandatory
+
+[[dependencies.firmacivport]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.234,)"
     ordering="NONE"
-    # Side this dependency is applied on - BOTH, CLIENT or SERVER
     side="BOTH"
-# Here's another dependency
-[[dependencies.firmaciv]]
+
+[[dependencies.firmacivport]]
     modId="minecraft"
     type="required"
-# This version range declares a minimum of the current minecraft version up to but not including the next major version
     versionRange="[1.21.1]"
     ordering="NONE"
     side="BOTH"
 
-
-[[dependencies.firmaciv]]
+[[dependencies.firmacivport]]
     modId="tfc"
     type="required"
     versionRange="[4.2.15,4.3)"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.firmaciv]]
-    modId = "alekiships"
-    type = "required"
-    versionRange = "[2.0.0,3)"
-    ordering = "AFTER"
-    side = "BOTH"
+[[dependencies.firmacivport]]
+    modId="alekiships"
+    type="required"
+    versionRange="[${alekiships_version},2.1)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.firmacivport]]
+    modId="firmaciv"
+    type="incompatible"
+    reason="This is an unofficial port of Firma: Civilization. Use one or the other, not both."
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
 
 [[mixins]]
-    config="firmaciv.mixins.json"
+    config="firmacivport.mixins.json"

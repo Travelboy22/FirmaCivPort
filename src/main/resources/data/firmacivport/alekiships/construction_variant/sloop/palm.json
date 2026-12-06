@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:palm",
+  "loot_table": "firmacivport:entities/sloop_construction/palm",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.palm"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/palm"
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "tfc:story/bronze_age",
+  "criteria": {
+    "nav_clock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "firmacivport:nav_clock"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "firmacivport:nav_clock"
+    },
+    "title": {
+      "translate": "firmacivport.advancements.nav_clock.title"
+    },
+    "description": {
+      "translate": "firmacivport.advancements.nav_clock.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "tfc:textures/block/rock/mossy_cobble/diorite.png"
+  },
+  "requirements": [
+    [
+      "nav_clock"
+    ]
+  ]
+}

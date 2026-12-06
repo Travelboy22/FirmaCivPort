@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:white_cedar",
+  "loot_table": "firmacivport:entities/sloop_construction/white_cedar",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.white_cedar"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/white_cedar"
+}

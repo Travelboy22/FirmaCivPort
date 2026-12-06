@@ -1,0 +1,26 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "replace": false,
+  "values": [
+    "firmacivport:dugout_canoe/acacia",
+    "firmacivport:dugout_canoe/ash",
+    "firmacivport:dugout_canoe/aspen",
+    "firmacivport:dugout_canoe/birch",
+    "firmacivport:dugout_canoe/blackwood",
+    "firmacivport:dugout_canoe/chestnut",
+    "firmacivport:dugout_canoe/douglas_fir",
+    "firmacivport:dugout_canoe/hickory",
+    "firmacivport:dugout_canoe/kapok",
+    "firmacivport:dugout_canoe/mangrove",
+    "firmacivport:dugout_canoe/maple",
+    "firmacivport:dugout_canoe/oak",
+    "firmacivport:dugout_canoe/palm",
+    "firmacivport:dugout_canoe/pine",
+    "firmacivport:dugout_canoe/rosewood",
+    "firmacivport:dugout_canoe/sequoia",
+    "firmacivport:dugout_canoe/spruce",
+    "firmacivport:dugout_canoe/sycamore",
+    "firmacivport:dugout_canoe/white_cedar",
+    "firmacivport:dugout_canoe/willow"
+  ]
+}

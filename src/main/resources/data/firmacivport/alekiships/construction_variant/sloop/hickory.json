@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:hickory",
+  "loot_table": "firmacivport:entities/sloop_construction/hickory",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.hickory"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/hickory"
+}

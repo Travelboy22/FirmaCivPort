@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:sycamore",
+  "loot_table": "firmacivport:entities/sloop_construction/sycamore",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.sycamore"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/sycamore"
+}

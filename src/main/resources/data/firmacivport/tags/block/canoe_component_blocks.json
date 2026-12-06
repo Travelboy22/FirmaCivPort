@@ -1,0 +1,26 @@
+{
+  "__comment__": "This file was automatically created by mcresources",
+  "replace": false,
+  "values": [
+    "firmacivport:wood/canoe_component_block/acacia",
+    "firmacivport:wood/canoe_component_block/ash",
+    "firmacivport:wood/canoe_component_block/aspen",
+    "firmacivport:wood/canoe_component_block/birch",
+    "firmacivport:wood/canoe_component_block/blackwood",
+    "firmacivport:wood/canoe_component_block/chestnut",
+    "firmacivport:wood/canoe_component_block/douglas_fir",
+    "firmacivport:wood/canoe_component_block/hickory",
+    "firmacivport:wood/canoe_component_block/kapok",
+    "firmacivport:wood/canoe_component_block/mangrove",
+    "firmacivport:wood/canoe_component_block/maple",
+    "firmacivport:wood/canoe_component_block/oak",
+    "firmacivport:wood/canoe_component_block/palm",
+    "firmacivport:wood/canoe_component_block/pine",
+    "firmacivport:wood/canoe_component_block/rosewood",
+    "firmacivport:wood/canoe_component_block/sequoia",
+    "firmacivport:wood/canoe_component_block/spruce",
+    "firmacivport:wood/canoe_component_block/sycamore",
+    "firmacivport:wood/canoe_component_block/white_cedar",
+    "firmacivport:wood/canoe_component_block/willow"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:aspen",
+  "loot_table": "firmacivport:entities/sloop_construction/aspen",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.aspen"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/aspen"
+}

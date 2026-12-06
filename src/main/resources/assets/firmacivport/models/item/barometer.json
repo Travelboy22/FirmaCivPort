@@ -1,0 +1,24 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "firmacivport:item/barometer/barometer_8"
+  },
+  "overrides": [
+    { "predicate": { "firmacivport:altitude": 0.0 }, "model": "firmacivport:item/barometer/barometer_0" },
+    { "predicate": { "firmacivport:altitude": 0.0625 }, "model": "firmacivport:item/barometer/barometer_1" },
+    { "predicate": { "firmacivport:altitude": 0.125 }, "model": "firmacivport:item/barometer/barometer_2" },
+    { "predicate": { "firmacivport:altitude": 0.1875 }, "model": "firmacivport:item/barometer/barometer_3" },
+    { "predicate": { "firmacivport:altitude": 0.25 }, "model": "firmacivport:item/barometer/barometer_4" },
+    { "predicate": { "firmacivport:altitude": 0.3125 }, "model": "firmacivport:item/barometer/barometer_5" },
+    { "predicate": { "firmacivport:altitude": 0.375 }, "model": "firmacivport:item/barometer/barometer_6" },
+    { "predicate": { "firmacivport:altitude": 0.4375 }, "model": "firmacivport:item/barometer/barometer_7" },
+    { "predicate": { "firmacivport:altitude": 0.5 }, "model": "firmacivport:item/barometer/barometer_8" },
+    { "predicate": { "firmacivport:altitude": 0.5625 }, "model": "firmacivport:item/barometer/barometer_9" },
+    { "predicate": { "firmacivport:altitude": 0.625 }, "model": "firmacivport:item/barometer/barometer_10" },
+    { "predicate": { "firmacivport:altitude": 0.6875 }, "model": "firmacivport:item/barometer/barometer_11" },
+    { "predicate": { "firmacivport:altitude": 0.75 }, "model": "firmacivport:item/barometer/barometer_12" },
+    { "predicate": { "firmacivport:altitude": 0.8125 }, "model": "firmacivport:item/barometer/barometer_13" },
+    { "predicate": { "firmacivport:altitude": 0.875 }, "model": "firmacivport:item/barometer/barometer_14" },
+    { "predicate": { "firmacivport:altitude": 0.9375 }, "model": "firmacivport:item/barometer/barometer_15" }
+  ]
+}

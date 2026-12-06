@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:rosewood",
+  "loot_table": "firmacivport:entities/sloop_construction/rosewood",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.rosewood"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/rosewood"
+}

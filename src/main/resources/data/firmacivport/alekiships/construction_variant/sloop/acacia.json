@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:acacia",
+  "loot_table": "firmacivport:entities/sloop_construction/acacia",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.acacia"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/acacia"
+}

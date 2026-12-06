@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "firmacivport:block/thatch_roofing_slab"
+    },
+    "type=double": {
+      "model": "tfc:block/thatch"
+    },
+    "type=top": {
+      "model": "firmacivport:block/thatch_roofing_slab_top"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "parent": "tfc:story/saw",
+  "criteria": {
+    "special_condition": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "tfc:firestarter"
+              ]
+            }
+          },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "tag": "firmacivport:canoe_component_blocks"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "firmacivport:canoe_icon_only"
+    },
+    "title": {
+      "translate": "firmacivport.advancements.canoe.title"
+    },
+    "description": {
+      "translate": "firmacivport.advancements.canoe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "tfc:textures/block/rock/mossy_cobble/diorite.png"
+  },
+  "requirements": [
+    [
+      "special_condition"
+    ]
+  ]
+}

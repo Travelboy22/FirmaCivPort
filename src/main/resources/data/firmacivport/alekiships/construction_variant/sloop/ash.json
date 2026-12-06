@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:ash",
+  "loot_table": "firmacivport:entities/sloop_construction/ash",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.ash"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/ash"
+}

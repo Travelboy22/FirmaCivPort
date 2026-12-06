@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.travelboy.firmacivport.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FlowingFluidMixin",
+    "FluidHelpersMixin",
+    "BoatWindMixin",
+    "EntityInputMixin",
+    "VehicleWaterMixin",
+    "BoatMovementMixin",
+    "CompartmentPlacementMixin",
+    "CleatLeashMixin",
+    "LeashableMixin",
+    "VehiclePartAttachmentMixin"
+  ],
+  "client": [
+    "DeckMovementMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

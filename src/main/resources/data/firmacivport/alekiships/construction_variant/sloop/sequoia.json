@@ -1,0 +1,8 @@
+{
+  "construction_input": "firmacivport:sequoia",
+  "loot_table": "firmacivport:entities/sloop_construction/sequoia",
+  "name": {
+    "translate": "entity.firmacivport.sloop_construction.sequoia"
+  },
+  "texture": "firmacivport:entity/watercraft/sloop_construction/sequoia"
+}
