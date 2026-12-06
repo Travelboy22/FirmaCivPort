@@ -16,6 +16,11 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/**
+ * Renders a dugout canoe with {@link CanoeEntityModel}. One renderer instance is registered per
+ * TFC wood in {@code RenderEventHandler}, each with its own texture. Draws the extra middle sections
+ * by canoe length, a water mask so the hull does not fill with water, and a translucent damage overlay.
+ */
 @OnlyIn(Dist.CLIENT)
 public class CanoeRenderer extends EntityRenderer<CanoeEntity> {
 
@@ -50,6 +55,7 @@ public class CanoeRenderer extends EntityRenderer<CanoeEntity> {
         final VertexConsumer vertexconsumer = bufferSource.getBuffer(
                 this.canoeModel.renderType(getTextureLocation(canoeEntity)));
 
+        // The hull is not drawn on the entity's first client tick, only the base renderer runs.
         if (canoeEntity.tickCount < 1) {
             poseStack.popPose();
             super.render(canoeEntity, entityYaw, partialTicks, poseStack, bufferSource, packedLight);

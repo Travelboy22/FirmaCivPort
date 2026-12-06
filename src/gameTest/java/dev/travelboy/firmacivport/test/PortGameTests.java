@@ -25,6 +25,12 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.*;
 
+/**
+ * Server-side NeoForge game tests for the port's data and entities: boat variants and save round trips, sealed
+ * barrel and large vessel cargo, cannon loading, ship frame recipes and assembly, one-item-at-a-time sloop
+ * construction, recipe ingredients, and buoyancy in vanilla and TFC water. All run in the {@code empty} template.
+ * This source set is not part of the release JAR.
+ */
 @GameTestHolder("firmacivport")
 @PrefixGameTestTemplate(false)
 public final class PortGameTests {

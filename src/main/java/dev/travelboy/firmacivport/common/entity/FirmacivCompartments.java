@@ -7,6 +7,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
+/**
+ * Registers how the port's TFC storage compartments (chest, barrel, large vessel) are placed on alekiships boats,
+ * via alekiships' compartment placeable serializer registry, and exposes their item and fluid handlers as NeoForge
+ * entity capabilities so hoppers and pipes can reach them. Both are hooked up from the {@code Firmaciv} constructor.
+ */
 public final class FirmacivCompartments {
     public static final DeferredRegister<CompartmentPlaceableSerializer<?>> SERIALIZERS = DeferredRegister.create(AlekiShipsRegistries.COMPARTMENT_PLACEABLE_SERIALIZER, "firmacivport");
     static {

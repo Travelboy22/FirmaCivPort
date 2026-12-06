@@ -13,11 +13,18 @@ import net.minecraft.resources.ResourceLocation;
 
 import static net.dries007.tfc.compat.jei.JEIIntegration.*;
 
+/**
+ * JEI plugin, discovered by JEI through {@link JeiPlugin}. Adds a recipe click area to
+ * {@link BarrelCompartmentScreen} for TFC's barrel recipe categories (recipe types imported from
+ * TFC's own JEI integration) and a transfer handler that moves sealed barrel recipe items into the
+ * barrel compartment, ignoring fluid ingredients.
+ */
 @JeiPlugin
 public class JEIIntegration implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(final IGuiHandlerRegistration registration) {
+        // Same 9 x 14 area that BarrelCompartmentScreen.renderBg draws the JEI marker into.
         registration.addRecipeClickArea(BarrelCompartmentScreen.class, 92, 21, 9, 14, SEALED_BARREL, INSTANT_BARREL,
                 INSTANT_FLUID_BARREL);
     }

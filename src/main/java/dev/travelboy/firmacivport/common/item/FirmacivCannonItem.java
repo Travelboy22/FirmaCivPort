@@ -7,6 +7,10 @@ import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 
+/**
+ * Cannon item. Extends alekiships {@link CannonItem} and only swaps the spawned entity for this mod's
+ * {@code FIRMACIV_CANNON_ENTITY} type; placement logic stays in alekiships.
+ */
 public class FirmacivCannonItem extends CannonItem {
 
     public FirmacivCannonItem(Properties pProperties) {

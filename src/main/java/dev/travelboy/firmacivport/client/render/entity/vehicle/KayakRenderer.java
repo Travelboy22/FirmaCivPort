@@ -17,6 +17,11 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/**
+ * Renders the kayak entity with {@link KayakEntityModel}, using a boat style hurt wobble, a water
+ * mask while above water, and the cockpit cover only when the kayak has a controlling passenger.
+ * Registered in {@code RenderEventHandler}.
+ */
 @OnlyIn(Dist.CLIENT)
 public class KayakRenderer extends EntityRenderer<KayakEntity> {
 

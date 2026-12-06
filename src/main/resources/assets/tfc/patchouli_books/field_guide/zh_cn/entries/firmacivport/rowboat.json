@@ -44,7 +44,6 @@
       "text": "造船者为建造划艇而设置的脚手架。",
       "enable_visualize": true
     },
-
     {
       "type": "patchouli:text",
       "text": "下一步，你需要放上合适的结实的硬木木板:$(br2)金合欢木$(br)梣木$(br)山杨木$(br)桦木$(br)黑木$(br)栗木$(br)山胡桃木$(br)枫木$(br)橡木$(br)红木$(br)悬铃木"
@@ -137,7 +136,7 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe2": "firmacivport:crafting/oar",
+      "recipe2": "alekiships:crafting/oar",
       "text": "现在，用$(item)$(k:key.use)$()把桨安装到划艇上，划艇就可以下水啦！"
     },
     {

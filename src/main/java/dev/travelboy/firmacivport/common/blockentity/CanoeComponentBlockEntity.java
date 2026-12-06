@@ -13,6 +13,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import static dev.travelboy.firmacivport.common.block.CanoeComponentBlock.CANOE_CARVED;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS;
 
+/**
+ * Burn timer for a {@link CanoeComponentBlock}. {@link #light()} (called from the TFC {@code StartFireEvent}
+ * handler on a stage 11 piece) moves the block to stage 12, records the TFC calendar tick and spreads the fire to
+ * adjacent stage 11 pieces on the same axis. After TFC's pit kiln duration ({@code pitKilnTicks}) the piece becomes
+ * stage 13 and a canoe spawn is attempted. {@code isLit} and {@code litTick} are saved to NBT.
+ */
 public class CanoeComponentBlockEntity extends TFCBlockEntity {
     private long litTick;
     private boolean isLit;
@@ -29,7 +35,7 @@ public class CanoeComponentBlockEntity extends TFCBlockEntity {
             if (remainingTicks <= 0L) {
 
                 BlockState newState = state.setValue(CANOE_CARVED, 13);
-                level.setBlock(pos, newState, 4);
+                level.setBlock(pos, newState, 3);
                 CanoeComponentBlock.trySpawnCanoe(level, pos, (CanoeComponentBlock) state.getBlock());
                 canoeBlock.isLit = false;
             }
@@ -47,7 +53,7 @@ public class CanoeComponentBlockEntity extends TFCBlockEntity {
         this.litTick = Calendars.SERVER.getTicks();
         this.setChanged();
         BlockState newState = this.getBlockState().setValue(CANOE_CARVED, 12);
-        level.setBlock(this.getBlockPos(), newState, 4);
+        level.setBlock(this.getBlockPos(), newState, 3);
 
         BlockPos pPos = this.getBlockPos();
         Level pLevel = this.getLevel();

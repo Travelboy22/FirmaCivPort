@@ -6,6 +6,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+/**
+ * Item registry (NeoForge {@link DeferredRegister}). Block items for {@code FirmacivBlocks} are added to the same
+ * {@link #ITEMS} register from there. The {@code *_ICON_ONLY} items exist only as icons (the TFC field guide entries
+ * use them) and have no behaviour.
+ */
 public class FirmacivItems {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, Firmaciv.MOD_ID);

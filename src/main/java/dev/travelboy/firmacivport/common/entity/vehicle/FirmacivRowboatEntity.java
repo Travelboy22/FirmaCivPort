@@ -10,6 +10,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec2;
 
+/**
+ * Per-wood TFC rowboat. Extends alekiships' {@link RowboatEntity}, switches it to the TFC wind model, picks the
+ * {@code firmacivport:<wood>} rowboat variant, lets wind affect it, and drains the pilot's food while rowing.
+ */
 public class FirmacivRowboatEntity extends RowboatEntity implements IAllowFallDamage {
 
     protected final float HUNGER_FACTOR = 0.03F;

@@ -12,6 +12,11 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+/**
+ * Seal and unseal button on {@code LargeVesselCompartmentScreen}. Pressing it sends TFC's
+ * {@link ScreenButtonPacket} (button id 0) to the server, where TFC passes it to the open
+ * {@code LargeVesselCompartmentMenu} through its {@code ButtonHandlerContainer} interface.
+ */
 public class VesselCompartmentSealButton extends Button {
 
     private final LargeVesselCompartmentEntity vesselCompartment;

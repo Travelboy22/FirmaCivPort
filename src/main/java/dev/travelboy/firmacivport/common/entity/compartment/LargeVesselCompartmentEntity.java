@@ -44,8 +44,14 @@ import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 
 /**
- * Same issue as with {@link TFCBarrelCompartmentEntity} we need our entity in the menu.
- * This really should get changed...
+ * A boat compartment that behaves like a TFC fired large vessel: 9 slots for items smaller than
+ * {@link Size#LARGE}, sealed or unsealed by sneak-clicking, which applies or removes the TFC preserved food trait.
+ * The sealed flag is stored in the displayed block state's {@code SEALED} property, and a sealed vessel drops as an
+ * item that keeps its contents in TFC's {@code CONTENTS} component.
+ * <p>
+ * Like {@link TFCBarrelCompartmentEntity}, it does not extend alekiships' {@code ContainerCompartmentEntity},
+ * because {@link LargeVesselCompartmentMenu} needs the compartment entity itself (sent as its entity id when the
+ * menu opens).
  */
 public class LargeVesselCompartmentEntity extends AbstractCompartmentEntity implements BlockCompartment, CompartmentCloneable, SimpleBlockMenuCompartment, MenuConstructor, Container {
 

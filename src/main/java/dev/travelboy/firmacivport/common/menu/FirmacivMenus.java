@@ -7,6 +7,10 @@ import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+/**
+ * Menu type registry for the two TFC style compartment menus (barrel and large vessel). Both use NeoForge
+ * {@link IMenuTypeExtension} so the client can build the menu from a buffer that carries the compartment entity id.
+ */
 public final class FirmacivMenus {
 
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU,

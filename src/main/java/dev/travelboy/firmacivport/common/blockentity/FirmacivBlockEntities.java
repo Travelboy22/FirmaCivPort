@@ -14,6 +14,10 @@ import java.util.stream.Stream;
 
 import static dev.travelboy.firmacivport.common.block.FirmacivBlocks.CANOE_COMPONENT_BLOCKS;
 
+/**
+ * Block entity type registry. Registers the single canoe component block entity type, valid for every per wood
+ * {@code CANOE_COMPONENT_BLOCKS} entry, through TFC's {@link RegistrationHelpers}.
+ */
 public final class FirmacivBlockEntities {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(

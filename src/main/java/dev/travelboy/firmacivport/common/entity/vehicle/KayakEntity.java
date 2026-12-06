@@ -27,6 +27,11 @@ import javax.annotation.Nullable;
 
 import static net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer;
 
+/**
+ * Single-seat kayak, placed from {@code KayakItem}. Extends {@link FirmacivPaddledBoatEntity} with the
+ * {@code firmacivport:kayak} variant. It ignores right-click interaction, doubles speed when the rider holds a
+ * kayak paddle, and returns itself to the attacking player's inventory when broken.
+ */
 public class KayakEntity extends FirmacivPaddledBoatEntity implements IAllowFallDamage {
     public final int PASSENGER_NUMBER = 1;
     protected final float DAMAGE_THRESHOLD = 10.0f;

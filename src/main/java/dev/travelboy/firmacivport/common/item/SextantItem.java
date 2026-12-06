@@ -10,12 +10,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
+/**
+ * Sextant: a {@link AbstractNavItem} that reports latitude when used. The spyglass use animation methods are kept
+ * from the original mod, but {@code use} never starts using the item, so they have no visible effect.
+ */
 public class SextantItem extends AbstractNavItem {
     public SextantItem(Properties pProperties) {
         super(pProperties);
     }
 
-    public int getUseDuration(ItemStack pStack) {
+    /** How long the spyglass-style sighting can be held (the reading itself is given when use starts). */
+    @Override
+    public int getUseDuration(ItemStack pStack, LivingEntity pEntity) {
         return 1200;
     }
 

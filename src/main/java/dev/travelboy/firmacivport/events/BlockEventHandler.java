@@ -24,6 +24,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 
 import static dev.travelboy.firmacivport.common.block.CanoeComponentBlock.*;
 
+/**
+ * Game bus handlers for the dugout canoe crafting chain. Sawing a horizontal stripped log (the
+ * {@code AXE_STRIP} tool action with a saw) turns it into a {@link CanoeComponentBlock}; further
+ * saw and axe strokes advance its {@code CANOE_CARVED} stage; and TFC's {@link StartFireEvent} on a
+ * fully carved piece lights it through {@link CanoeComponentBlockEntity#light()}.
+ */
 @EventBusSubscriber(modid = Firmaciv.MOD_ID)
 public final class BlockEventHandler {
 
@@ -35,9 +41,10 @@ public final class BlockEventHandler {
 
         if (event.getState().is(FirmacivTags.Blocks.CANOE_COMPONENT_BLOCKS)) {
 
+            // Stage 11 is a fully carved piece, ready to be burned out.
             if (event.getState().getValue(CANOE_CARVED) == 11) {
 
-                BlockEntity blockEntity = event.getPlayer().level().getBlockEntity(event.getPos());
+                BlockEntity blockEntity = event.getLevel().getBlockEntity(event.getPos());
 
                 if (blockEntity instanceof CanoeComponentBlockEntity ccBlockEntity) {
                     ccBlockEntity.light();
@@ -80,6 +87,9 @@ public final class BlockEventHandler {
 
         int nextCanoeCarvedState = event.getState().getValue(CANOE_CARVED) + 1;
 
+        // Stages 1 to 4: each saw stroke advances one stage; reaching 5 drops the block's loot above it.
+        // Stages 5 to 10: each axe stroke advances one stage, but only with three or more pieces
+        // at stage 5 or later in an unbroken row along the log axis (checked two blocks either side).
         if (canoeComponentBlockState.getValue(CANOE_CARVED) < 5 && event.getPlayer() != null &&
                 event.getContext().getItemInHand().is(FirmacivTags.Items.SAWS)) {
             event.getPlayer().swing(event.getPlayer().getUsedItemHand());
@@ -152,6 +162,7 @@ public final class BlockEventHandler {
             world.setBlock(thisBlockPos,
                     CanoeComponentBlock.getStateForPlacement(level, strippedLogBlock, thisBlockPos), 2);
 
+            // setEndPieces walks the row along the axis and flags the last piece on that side as an end.
             BlockPos blockPos1 = thisBlockPos.relative(axis, 1);
             BlockPos blockPos2 = thisBlockPos.relative(axis, -1);
 

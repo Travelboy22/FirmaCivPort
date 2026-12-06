@@ -18,6 +18,11 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.Nullable;
 
+/**
+ * Container menu for a {@link TFCBarrelCompartmentEntity}, laid out like the TFC barrel: fluid container in, fluid
+ * container out and item slot, then the player inventory. Barrel slots are locked while the barrel is sealed.
+ * Implements TFC {@link ButtonHandlerContainer} so the seal button on the screen toggles the seal on the server.
+ */
 public class BarrelCompartmentMenu extends AbstractContainerMenu implements ButtonHandlerContainer {
 
     private final TFCBarrelCompartmentEntity barrelCompartment;
@@ -36,6 +41,7 @@ public class BarrelCompartmentMenu extends AbstractContainerMenu implements Butt
         this.addPlayerInventorySlots(inventory);
     }
 
+    // Client side factory: the open menu buffer holds only the compartment entity id as a VarInt.
     static BarrelCompartmentMenu fromNetwork(final int windowId, final Inventory inventory,
             final FriendlyByteBuf friendlyByteBuf) {
         final Entity entity = inventory.player.level().getEntity(friendlyByteBuf.readVarInt());
@@ -64,6 +70,7 @@ public class BarrelCompartmentMenu extends AbstractContainerMenu implements Butt
                 return ItemStack.EMPTY;
             }
 
+            // Cold fluid containers go to the fluid input slot, everything else to the item slot.
             final @Nullable IHeat heat = HeatCapability.get(slotStack);
             final int containerSlot = java.util.Optional.ofNullable(slotStack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM))
                     .isPresent() && heat != null && heat.getTemperature() == 0 ? BarrelBlockEntity.SLOT_FLUID_CONTAINER_IN : BarrelBlockEntity.SLOT_ITEM;

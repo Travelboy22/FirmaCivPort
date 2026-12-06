@@ -9,6 +9,10 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
 
+/**
+ * Placeholder {@link BoatMaterial} for the kayak, which is not built from a wood type. Every getter returns
+ * null, false or empty, so callers must not rely on it for railings, decks, entity types or serialization.
+ */
 public enum KayakMaterial implements BoatMaterial {
     KAYAK;
 

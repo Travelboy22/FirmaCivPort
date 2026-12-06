@@ -4,6 +4,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.function.Function;
 
+/**
+ * Server config options under the {@code general} section, built by {@link FirmacivConfig}.
+ * Each option has a translation key {@code firmacivport.config.server.<name>} for the config screen.
+ */
 public class ServerConfig {
     public final ModConfigSpec.BooleanValue canoeWoodRestriction;
 

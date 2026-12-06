@@ -68,7 +68,6 @@
       "text": "Корабельні риштування, розміщені для побудови корпусу шлюпа.",
       "enable_visualize": true
     },
-
     {
       "type": "patchouli:text",
       "text": "Далі вам потрібно буде додати дошки з відповідної деревини міцних порід:$(br2)Акація$(br)Ясену$(br)Осики$(br)Берези$(br)Гренаділу$(br)Каштану$(br)Горіху$(br)Клену$(br)Дубу$(br)Палісандру$(br)Сикамору"
@@ -211,6 +210,10 @@
       "type": "patchouli:crafting",
       "recipe2": "firmacivport:crafting/rope_coil",
       "text": "Вам також потрібно додати якір, який виковується з Подвійного листу сталі."
+    },
+    {
+      "type": "tfc:anvil_recipe",
+      "recipe": "firmacivport:anvil/anchor"
     }
   ],
   "read_by_default": true,

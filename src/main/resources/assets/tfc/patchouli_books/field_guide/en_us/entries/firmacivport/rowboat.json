@@ -20,7 +20,8 @@
     {
       "type": "patchouli:crafting",
       "recipe": "firmacivport:crafting/watercraft_frame_angled",
-      "text": "To build a rowboat, you'll need to start with Shipwright's Scaffolding. These allow you to keep the boat materials in place while you build. $(br2)Then, you'll place them facing inward in a 2 by 3 area."
+      "text": "To build a rowboat, you'll need to start with Shipwright's Scaffolding. These allow you to keep the boat materials in place while you build. $(br2)Then, you'll place them facing inward in a 2 by 3 area.",
+      "title": "Sloped Scaffolding"
     },
     {
       "type": "patchouli:multiblock",
@@ -50,7 +51,6 @@
       "text": "Shipwright's Scaffolding arranged in order to construct a rowboat.",
       "enable_visualize": true
     },
-
     {
       "type": "patchouli:text",
       "text": "Next, you'll need to add planks of suitably a strong hardwood:$(br2)Acacia$(br)Ash$(br)Aspen$(br)Birch$(br)Blackwood$(br)Chestnut$(br)Hickory$(br)Maple$(br)Oak$(br)Rosewood$(br)Sycamore"

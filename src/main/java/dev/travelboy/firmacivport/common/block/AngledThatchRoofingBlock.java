@@ -30,6 +30,11 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+/**
+ * Sloped thatch roofing ({@code thatch_roofing}). A {@link SquaredAngleBlock} with TFC thatch behaviour: no
+ * collision, slows entities by the TFC thatch movement multiplier and blocks rain via {@link IBlockRain}. Using TFC
+ * straw on it replaces it with {@code THATCH_ROOFING_STAIRS}.
+ */
 public class AngledThatchRoofingBlock extends SquaredAngleBlock implements IForgeBlockExtension, IFluidLoggable, ISlowEntities, IBlockRain  {
 
     public static final FluidProperty FLUID;

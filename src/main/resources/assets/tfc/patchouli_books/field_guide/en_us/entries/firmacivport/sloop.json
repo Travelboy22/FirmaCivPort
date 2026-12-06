@@ -68,7 +68,6 @@
       "text": "Shipwright's Scaffolding arranged in order to construct a sloop hull.",
       "enable_visualize": true
     },
-
     {
       "type": "patchouli:text",
       "text": "Next, you'll need to add planks of suitably a strong hardwood:$(br2)Acacia$(br)Ash$(br)Aspen$(br)Birch$(br)Blackwood$(br)Chestnut$(br)Hickory$(br)Maple$(br)Oak$(br)Rosewood$(br)Sycamore"
@@ -211,6 +210,10 @@
       "type": "patchouli:crafting",
       "recipe2": "firmacivport:crafting/rope_coil",
       "text": "You'll also need to add an anchor, which is smithed from a Steel Double Sheet."
+    },
+    {
+      "type": "tfc:anvil_recipe",
+      "recipe": "firmacivport:anvil/anchor"
     }
   ],
   "read_by_default": true,

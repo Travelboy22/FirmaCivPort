@@ -8,6 +8,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import oshi.util.tuples.Pair;
 
+/**
+ * Per-wood sloop build site. Extends alekiships' {@link SloopUnderConstructionEntity} with the
+ * {@code firmacivport:<wood>} construction variant, and overrides the insert step so only one item is taken
+ * from the held stack per click instead of the whole stack being handed to the base insertion logic.
+ */
 public class FirmacivSloopUnderConstructionEntity extends SloopUnderConstructionEntity {
     public FirmacivSloopUnderConstructionEntity(
             final EntityType<? extends FirmacivSloopUnderConstructionEntity> entityType, final Level level,

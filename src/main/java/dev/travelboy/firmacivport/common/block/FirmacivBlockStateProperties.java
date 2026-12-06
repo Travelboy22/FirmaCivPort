@@ -3,6 +3,12 @@ package dev.travelboy.firmacivport.common.block;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
+/**
+ * Shared block state properties. {@code CANOE_CARVED_n} are the carving stage properties used by
+ * {@link CanoeComponentBlock}, {@code FRAME_PROCESSED_n} the build stage properties used by the wooden watercraft
+ * frames. The suffix is the maximum value; each family shares one property name so models and blockstate JSON use
+ * {@code canoe_carved} and {@code frame_processed}.
+ */
 public class FirmacivBlockStateProperties {
 
 
@@ -67,6 +73,7 @@ public class FirmacivBlockStateProperties {
         END = BooleanProperty.create("end");
         IS_STAIR_SHAPED = BooleanProperty.create("is_stair_shaped");
 
+        // Lookup table for getCanoeCarvedProperty; only stages 1 to 11 are listed, so 12 and 13 cannot be fetched there.
         CANOE_CARVED = new IntegerProperty[]{CANOE_CARVED_1, CANOE_CARVED_2, CANOE_CARVED_3, CANOE_CARVED_4, CANOE_CARVED_5,
                 CANOE_CARVED_6, CANOE_CARVED_7, CANOE_CARVED_8, CANOE_CARVED_9, CANOE_CARVED_10, CANOE_CARVED_11};
 

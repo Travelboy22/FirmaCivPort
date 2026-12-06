@@ -7,6 +7,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
+/**
+ * The port's cannon, a thin subclass of alekiships' {@link CannonEntity}. The only change is the entity input it
+ * accepts: {@code firmacivport:cannon}, defined in
+ * {@code data/firmacivport/alekiships/entity_input/cannon.json}, which loads gunpowder, TFC unrefined paper and an
+ * alekiships cannonball.
+ */
 public class FirmacivCannonEntity extends CannonEntity {
     public FirmacivCannonEntity(EntityType<? extends CannonEntity> type, Level level) {
         super(type, level);

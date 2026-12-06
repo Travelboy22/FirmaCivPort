@@ -12,6 +12,11 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+/**
+ * Seal and unseal button on {@code BarrelCompartmentScreen}. Pressing it sends TFC's
+ * {@link ScreenButtonPacket} (button id 0) to the server, where TFC passes it to the open
+ * {@code BarrelCompartmentMenu} through its {@code ButtonHandlerContainer} interface.
+ */
 public class BarrelCompartmentSealButton extends Button {
 
     private final TFCBarrelCompartmentEntity barrelCompartment;
@@ -32,6 +37,7 @@ public class BarrelCompartmentSealButton extends Button {
 
     @Override
     public void renderWidget(final GuiGraphics graphics, final int mouseX, final int mouseY, final float partialTicks) {
+        // Button sprites sit at u 236 in TFC's barrel texture: sealed at v 0, unsealed at v 20.
         final int v = this.barrelCompartment.isSealed() ? 0 : 20;
         graphics.blit(BarrelScreen.BACKGROUND, this.getX(), this.getY(), 236, (float) v, 20, 20, 256, 256);
     }

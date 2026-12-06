@@ -19,11 +19,19 @@ import net.minecraft.world.phys.Vec3;
 
 import java.text.DecimalFormat;
 
+/**
+ * Base for the navigation instruments (sextant, nav clock, barometer, nav toolkit). Converts a block position into
+ * latitude, longitude and altitude derived from the TFC climate scales, adds a little random error and sends the
+ * reading to the player as a chat line that copies a short form to the clipboard when clicked. The same output is
+ * used by the {@code NavigationCommand}. Readings are computed server side only.
+ */
 public abstract class AbstractNavItem extends Item {
 
     private static final float RANDOM_LAT_LON_SCALE = 0.1f;
     private static final int RANDOM_ALT_SCALE = 4;
 
+    // 20000 is the TFC default climate scale. Overwritten from the TFC chunk generator settings by updateScales,
+    // which ForgeEventHandler calls when a natural dimension's server level loads (if the server config allows it).
     private static double temperatureScale = 20000;
     private static double rainfallScale = 20000;
 
@@ -49,6 +57,8 @@ public abstract class AbstractNavItem extends Item {
         }
     }
 
+    // Latitude follows Z against the temperature scale (positive is reported as south), longitude follows X against
+    // half the rainfall scale, altitude is Y relative to sea level at 64. Returned in NavSelection order.
     public static double[] getNavLocation(Vec3 position) {
         double latitude = (Math.floor(position.get(Direction.Axis.Z) - (double) temperatureScale / 2) / temperatureScale) * 90;
         double longitude = (Math.floor(position.get(Direction.Axis.X)) / ((double) rainfallScale / 2)) * 90;
@@ -113,7 +123,7 @@ public abstract class AbstractNavItem extends Item {
 
         ItemStack itemstack = pPlayer.getItemInHand(pHand);
 
-        pPlayer.getCooldowns().addCooldown(this, 200);
+        pPlayer.getCooldowns().addCooldown(this, 200); // 10 seconds
 
         if (!pLevel.isClientSide) {
             Vec3 positionClicked = pPlayer.getEyePosition();
@@ -188,6 +198,7 @@ public abstract class AbstractNavItem extends Item {
         return 0;
     }
 
+    // Index into the arrays returned by getNavLocation (first three) and createNavStrings (all six).
     public enum NavSelection {
         LATITUDE,
         LONGITUDE,

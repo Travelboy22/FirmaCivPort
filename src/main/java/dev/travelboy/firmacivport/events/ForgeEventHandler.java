@@ -25,11 +25,18 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 
+/**
+ * Game bus handlers: applies the reduced debug info config and the navigation tool climate scales
+ * when a server level loads, registers the mod's commands, and blocks interaction with vanilla
+ * (and TFC) {@link Boat} entities when {@code disableVanillaBoatFunctionality} is on.
+ */
 @EventBusSubscriber(modid = Firmaciv.MOD_ID)
 public final class ForgeEventHandler {
 
     /**
-     * Set {@link GameRules#RULE_REDUCEDDEBUGINFO} to true
+     * Sets {@link GameRules#RULE_REDUCEDDEBUGINFO} to the {@code forceReducedDebugInfo} config value
+     * (true by default, which hides coordinates) and, for natural dimensions, reads the TFC climate
+     * scales used by the navigation items.
      */
     @SubscribeEvent
     public static void onWorldLoad(final LevelEvent.Load event) {

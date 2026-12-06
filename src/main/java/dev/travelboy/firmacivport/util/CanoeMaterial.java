@@ -6,6 +6,10 @@ import net.minecraft.world.entity.EntityType;
 
 import java.util.Optional;
 
+/**
+ * A material that a dugout {@link CanoeEntity} can be carved from. Implemented by {@link TFCWood},
+ * which returns the per-wood canoe entity type registered in {@code FirmacivEntities.TFC_CANOES}.
+ */
 public interface CanoeMaterial {
 
     /**

@@ -14,6 +14,12 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 
+/**
+ * Blockbench exported model for the dugout canoe, built from bow, stern and up to three middle
+ * sections so one model covers canoes of length 3, 4 and 5. Used by {@code CanoeRenderer}, which
+ * renders the optional middle sections, bars and the matching water occlusion part per length.
+ * The layer is registered in {@code RenderEventHandler}, but the constructor bakes the mesh directly.
+ */
 public class CanoeEntityModel extends EntityModel<CanoeEntity> {
     // This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
@@ -159,6 +165,8 @@ public class CanoeEntityModel extends EntityModel<CanoeEntity> {
         adjustLength(entity, bow, middle_bow, middle_mid, middle_stern, stern);
     }
 
+    // The mesh is laid out for a length 5 canoe. Shorter canoes slide the end pieces inwards
+    // (in model units, 16 per block) so they meet the sections that are still rendered.
     private static void adjustLength(CanoeEntity canoe, ModelPart bow, ModelPart middle_bow, ModelPart middle_mid, ModelPart middle_stern, ModelPart stern) {
         if (canoe.getLength() == 4) {
             bow.z = 8;

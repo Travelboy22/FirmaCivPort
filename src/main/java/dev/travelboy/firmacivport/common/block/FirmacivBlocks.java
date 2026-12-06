@@ -22,6 +22,12 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.EnumMap;
 import java.util.function.Supplier;
 
+/**
+ * Block registry for the mod (NeoForge {@link DeferredRegister}). Holds the per wood canoe component blocks and
+ * wooden watercraft frames (keyed by {@link TFCWood}), the per wood roofing blocks (keyed by TFC {@link Wood}),
+ * the thatch roofing set and the two empty watercraft frames. Blocks registered with
+ * {@code registerBlockWithItem} also get a plain {@link BlockItem} in {@link FirmacivItems#ITEMS}.
+ */
 public final class FirmacivBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK,
             Firmaciv.MOD_ID);

@@ -12,6 +12,11 @@ import snownee.jade.api.IEntityComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 
+/**
+ * Jade tooltip provider for {@link TFCBarrelCompartmentEntity}. While the barrel is sealed with an
+ * unfinished recipe, adds the recipe description, seal date and time left, reusing TFC's Jade
+ * translation keys. Registered in {@code JadeIntegration}.
+ */
 public enum BarrelCompartmentProvider implements IEntityComponentProvider {
     INSTANCE;
 

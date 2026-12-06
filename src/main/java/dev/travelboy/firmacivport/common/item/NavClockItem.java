@@ -9,6 +9,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+/**
+ * Navigator's timepiece ({@code nav_clock}): a {@link AbstractNavItem} that reports longitude when used.
+ */
 public class NavClockItem extends AbstractNavItem {
     public NavClockItem(Item.Properties pProperties) {
         super(pProperties);

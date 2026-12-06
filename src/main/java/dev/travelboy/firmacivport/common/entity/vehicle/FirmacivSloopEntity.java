@@ -7,6 +7,10 @@ import dev.travelboy.firmacivport.util.Helper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
+/**
+ * Per-wood TFC sloop. Extends alekiships' {@link SloopEntity}, switches it to the TFC wind model, picks the
+ * {@code firmacivport:<wood>} sloop variant, and drains the pilot's food while moving under control.
+ */
 public class FirmacivSloopEntity extends SloopEntity implements IAllowFallDamage {
 
     protected final float HUNGER_FACTOR = 0.04F;

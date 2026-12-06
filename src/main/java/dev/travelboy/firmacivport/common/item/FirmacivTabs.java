@@ -16,6 +16,10 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+/**
+ * Creative mode tab registry. Defines the single Firma: Civilization tab, which lists this mod's items plus the
+ * alekiships parts it builds on (oarlock, cleat, anchor, cannonball, oar) and a few TFC and vanilla ingredients.
+ */
 public final class FirmacivTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(
             Registries.CREATIVE_MODE_TAB, Firmaciv.MOD_ID);

@@ -20,6 +20,10 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.function.Predicate;
 
+/**
+ * Kayak item. Places a {@link KayakEntity} where the player is looking (fluids included), following the vanilla
+ * boat item logic: it passes if the player stands inside a pickable entity and fails if the kayak would collide.
+ */
 public class KayakItem extends Item {
     private static final Predicate<Entity> ENTITY_PREDICATE = EntitySelector.NO_SPECTATORS.and(Entity::isPickable);
 

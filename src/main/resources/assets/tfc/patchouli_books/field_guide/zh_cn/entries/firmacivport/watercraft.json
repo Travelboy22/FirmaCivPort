@@ -31,7 +31,8 @@
       "type": "patchouli:text",
       "title": "能放进物品栏的船",
       "text": "根本就不存在！除了独木舟。如果你把一艘船撸掉，它就只能掉落一些原材料！这意味着当你需要带着船穿越大陆时，最好带一艘独木舟。这也意味着，如果想建造大型船只，需要建造一个港口来停泊它们！"
-    },{
+    },
+    {
       "type": "patchouli:image",
       "images": [
         "firmacivport:textures/gui/book/items.png"

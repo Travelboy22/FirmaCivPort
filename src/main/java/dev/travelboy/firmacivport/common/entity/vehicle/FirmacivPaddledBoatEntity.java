@@ -12,6 +12,12 @@ import net.minecraft.resources.*;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
+/**
+ * Common base for the port's paddled boats (dugout canoe and kayak). Extends alekiships'
+ * {@link AbstractAlekiBoatEntity}, uses the TFC wind model, and stores a synced rowboat variant looked up as
+ * {@code firmacivport:<material>} in alekiships' rowboat variant registry (data driven, under
+ * {@code data/firmacivport/alekiships/boat_variant/rowboat}).
+ */
 public abstract class FirmacivPaddledBoatEntity extends AbstractAlekiBoatEntity<RowboatVariant> {
     private static final EntityDataAccessor<Holder<RowboatVariant>> VARIANT = SynchedEntityData.defineId(FirmacivPaddledBoatEntity.class, AlekiShipsEntityDataSerializers.ROWBOAT_VARIANT);
 

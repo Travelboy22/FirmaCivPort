@@ -11,7 +11,11 @@ import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-
+/**
+ * Screen for {@link LargeVesselCompartmentMenu}, a TFC large vessel carried in a boat compartment.
+ * Uses TFC's {@link LargeVesselScreen} background, adds a seal button, and greys out the nine
+ * vessel slots while sealed. Registered in {@code FirmacivClientEvents}.
+ */
 @OnlyIn(Dist.CLIENT)
 public class LargeVesselCompartmentScreen extends AbstractContainerScreen<LargeVesselCompartmentMenu> {
 

@@ -16,6 +16,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/**
+ * Stepped thatch roofing ({@code thatch_roofing_stairs}), the block the other thatch roofing variants turn into
+ * when straw is used on them. Registered without an item. A vanilla {@link StairBlock} with TFC thatch behaviour:
+ * no collision, slows entities by the TFC thatch movement multiplier and blocks rain via {@link IBlockRain}.
+ */
 public class StairThatchRoofingBlock extends StairBlock implements IForgeBlockExtension, ISlowEntities, IBlockRain  {
     public static final FluidProperty FLUID;
     private final ExtendedProperties properties;

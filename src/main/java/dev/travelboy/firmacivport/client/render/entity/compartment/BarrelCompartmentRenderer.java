@@ -13,7 +13,11 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 
-
+/**
+ * Renders a TFC barrel stored in a boat compartment. Extends the alekiships
+ * {@link BlockCompartmentRenderer} to draw the barrel block, then, when the barrel is unsealed,
+ * draws the fluid surface and the item in the barrel's item slot lying flat at the bottom.
+ */
 public class BarrelCompartmentRenderer extends BlockCompartmentRenderer<TFCBarrelCompartmentEntity> {
 
     public BarrelCompartmentRenderer(final EntityRendererProvider.Context context) {
@@ -31,6 +35,8 @@ public class BarrelCompartmentRenderer extends BlockCompartmentRenderer<TFCBarre
                 .map(fluidHandler -> fluidHandler.getFluidInTank(0)).filter(fluidStack -> !fluidStack.isEmpty())
                 .ifPresent(fluidStack -> {
                     final float fillPercent = (float) fluidStack.getAmount() / (float) TFCConfig.SERVER.barrelCapacity.get();
+                    // Fluid surface sits inside the barrel walls (3/16 to 13/16), shrinks slightly when
+                    // nearly empty, and rises from y 0.14 to 0.875 as the barrel fills.
                     final float subtract = fillPercent > 0.03 ? 0 : (0.03F - fillPercent) * 7;
                     RenderHelpers.renderFluidFace(poseStack, fluidStack, bufferSource, 0.1875F + subtract,
                             0.1875F + subtract, 0.8125F - subtract, 0.8125F - subtract,

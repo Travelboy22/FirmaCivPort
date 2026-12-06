@@ -24,6 +24,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 
 import static dev.travelboy.firmacivport.Firmaciv.MOD_ID;
 
+/**
+ * Client side registration of entity model layers and renderers. Rowboats, sloops, sloop frames,
+ * the cannon and the large vessel compartment reuse the alekiships renderers; canoes, kayaks and
+ * the TFC chest and barrel compartments use this mod's own renderers.
+ */
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class RenderEventHandler {
 

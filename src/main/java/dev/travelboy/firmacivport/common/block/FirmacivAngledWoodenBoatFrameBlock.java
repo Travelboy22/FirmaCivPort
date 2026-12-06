@@ -25,6 +25,12 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.phys.BlockHitResult;
 
+/**
+ * Angled watercraft frame of one {@link BoatMaterial} (TFC wood), registered per wood in {@link FirmacivBlocks}.
+ * Building runs through {@code FRAME_PROCESSED}: stages 0 to 3 add deck planks, stages 3 to 7 add copper bolts
+ * (with a TFC hammer in the off hand). Reaching stage 7 asks alekiships {@code EntityMultiblockRecipe} to assemble
+ * the ship. Using an empty hand undoes one stage and returns the item.
+ */
 public class FirmacivAngledWoodenBoatFrameBlock extends AngledBoatFrameBlock {
     public static final IntegerProperty FRAME_PROCESSED = FirmacivBlockStateProperties.FRAME_PROCESSED_7;
     public static final int FULLY_PLANKED = 3;
@@ -130,6 +136,8 @@ public class FirmacivAngledWoodenBoatFrameBlock extends AngledBoatFrameBlock {
         return boatMaterial;
     }
 
+    // 1.21 split block use into useItemOn and useWithoutItem. Both route to interactFrame; the InteractionResult is
+    // mapped to ItemInteractionResult by enum name, with PASS becoming PASS_TO_DEFAULT_BLOCK_INTERACTION.
     @Override protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) return net.minecraft.world.ItemInteractionResult.SUCCESS;
         return net.minecraft.world.ItemInteractionResult.valueOf(interactFrame(state, level, pos, player, hand, hit).name().replace("PASS", "PASS_TO_DEFAULT_BLOCK_INTERACTION"));

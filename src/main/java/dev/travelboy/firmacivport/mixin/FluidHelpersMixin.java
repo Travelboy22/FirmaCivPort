@@ -14,6 +14,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
 
+/**
+ * TFC counterpart of {@link FlowingFluidMixin}: TFC fluids compute new fluid states in
+ * {@code FluidHelpers#getNewFluidWithMixing}, so the same canal source creation check from
+ * {@link Helper#canalSourceCreation} is injected at its head.
+ */
 @Mixin(FluidHelpers.class)
 public abstract class FluidHelpersMixin {
     @Inject(method = "getNewFluidWithMixing", at = @At(value = "HEAD"), cancellable = true, remap=false)

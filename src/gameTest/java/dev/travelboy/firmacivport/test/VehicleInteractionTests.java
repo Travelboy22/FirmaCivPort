@@ -16,6 +16,11 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.*;
 
+/**
+ * Game tests that drive the port's boats through player interactions with a mock player: installing chests and
+ * barrels in cargo slots (but not the pilot seat), attaching and saving leads on ships, targeting hold slots
+ * through an open hatch, and chest open and close sounds. This source set is not part of the release JAR.
+ */
 @GameTestHolder("firmacivport")
 @PrefixGameTestTemplate(false)
 public final class VehicleInteractionTests {

@@ -26,6 +26,12 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.fluids.FluidStack;
 
+/**
+ * Screen for {@link BarrelCompartmentMenu}, a TFC barrel carried in a boat compartment. Copies the
+ * layout of TFC's {@link BarrelScreen} (same background texture): fluid gauge with tooltip, seal
+ * button, and, while sealed, greyed out slots plus the recipe name and seal date.
+ * Registered in {@code FirmacivClientEvents}.
+ */
 @OnlyIn(Dist.CLIENT)
 public class BarrelCompartmentScreen extends AbstractContainerScreen<BarrelCompartmentMenu> {
 
@@ -63,6 +69,7 @@ public class BarrelCompartmentScreen extends AbstractContainerScreen<BarrelCompa
         final int relX = mouseX - this.leftPos;
         final int relY = mouseY - this.topPos;
 
+        // Area of the fluid gauge drawn in renderBg (18 x 52 at 7, 19).
         if (relX >= 7 && relY >= 19 && relX < 25 && relY < 71) {
             java.util.Optional.ofNullable(this.barrelCompartment.getFluidHandler(null)).ifPresent(fluidHandler -> {
                 final FluidStack fluid = fluidHandler.getFluidInTank(0);
@@ -107,6 +114,7 @@ public class BarrelCompartmentScreen extends AbstractContainerScreen<BarrelCompa
     protected void renderBg(final GuiGraphics graphics, final float partialTicks, final int mouseX, final int mouseY) {
         this.drawDefaultBackground(graphics);
 
+        // Draws the small JEI recipe area marker from the TFC barrel texture when JEI is present.
         if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
             graphics.blit(BarrelScreen.BACKGROUND, getGuiLeft() + 92, getGuiTop() + 21, 227, 0, 9, 14);
         }

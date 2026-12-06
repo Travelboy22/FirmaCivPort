@@ -11,6 +11,11 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
+/**
+ * Blockbench style model for the kayak, used by {@code KayakRenderer}. The water occlusion part
+ * and the cockpit cover are not drawn by {@link #renderToBuffer}; the renderer draws them
+ * separately (the cover only while someone is paddling). The constructor bakes the mesh directly.
+ */
 public class KayakEntityModel<T extends Entity> extends EntityModel<T> {
     // This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(

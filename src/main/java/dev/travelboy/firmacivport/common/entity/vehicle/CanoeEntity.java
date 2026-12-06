@@ -25,6 +25,12 @@ import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 
+/**
+ * Dugout canoe carved from a TFC log, one entity type per {@link dev.travelboy.firmacivport.util.TFCWood}.
+ * Extends {@link FirmacivPaddledBoatEntity} (an alekiships {@link AbstractAlekiBoatEntity}) and has a synced length
+ * of 3 to 5 blocks that moves its seats, cleat and colliders. Passenger slots are: 0 front seat, 1 rear (pilot)
+ * seat, 2 cleat, 3 and 4 bow and stern colliders. Paddling costs food via {@link Helper}.
+ */
 public class CanoeEntity extends FirmacivPaddledBoatEntity implements IHaveCleats, IHaveColliders, IAllowFallDamage {
     private static final EntityDataAccessor<Integer> DATA_ID_LENGTH = SynchedEntityData.defineId(CanoeEntity.class,
             EntityDataSerializers.INT);
@@ -55,6 +61,7 @@ public class CanoeEntity extends FirmacivPaddledBoatEntity implements IHaveCleat
     @Override
     public InteractionResult interact(final Player player, final InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        // Creative debug: sneak-use with a canoe paddle cycles the length 3, 4, 5, 3.
         if (stack.is(FirmacivItems.CANOE_PADDLE.get()) && player.isCreative() && player.isSecondaryUseActive()) {
             if(this.getLength() == 5){
                 this.setLength(3);
@@ -122,6 +129,7 @@ public class CanoeEntity extends FirmacivPaddledBoatEntity implements IHaveCleat
                 }
             }
         }
+        // Two players paddling together beat a lone paddler (1.6).
         if (i == 2) {
             paddleMultiplier = 2.0f;
         }
@@ -143,6 +151,7 @@ public class CanoeEntity extends FirmacivPaddledBoatEntity implements IHaveCleat
         return null;
     }
 
+    // Local offsets per passenger slot; x runs along the hull and depends on the canoe length.
     protected Vec3 positionRiderByIndex(int index){
         float localX = 0.0F;
         float localZ = 0.0F;

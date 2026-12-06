@@ -29,6 +29,11 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 import javax.annotation.Nullable;
 
+/**
+ * Client only mod bus setup, called from {@link Firmaciv} when running on the physical client.
+ * Registers the screens for the barrel and large vessel compartment menus and the item model
+ * properties that drive the barometer, compass and navigator's clock textures.
+ */
 public final class FirmacivClientEvents {
 
     public static void init(IEventBus bus) {
@@ -61,6 +66,8 @@ public final class FirmacivClientEvents {
                                     return 0.0F;
                                 } else {
                                     double height;
+                                    // Height above the world bottom (y = -64) as a 0..1 fraction of the
+                                    // level height. Non natural dimensions get a random needle.
                                     if (pLevel.dimensionType().natural()) {
                                         assert livingEntity != null;
                                         height = (entity.getY() + 64) / (pLevel.getHeight());
@@ -99,6 +106,8 @@ public final class FirmacivClientEvents {
                                     double direction;
                                     if (pLevel.dimensionType().natural()) {
                                         assert livingEntity != null;
+                                        // When seated in an alekiships compartment, use the camera's yaw,
+                                        // since the player's own rotation is tied to the seat.
                                         if (livingEntity instanceof Player && pLevel.isClientSide() && livingEntity.getVehicle() instanceof EmptyCompartmentEntity) {
                                             rotation = Minecraft.getInstance().getCameraEntity().getYRot();
                                         } else {
@@ -132,6 +141,7 @@ public final class FirmacivClientEvents {
                                     clientLevel = (ClientLevel) entity.level();
                                 }
 
+                                // Local time offset: longitude (degrees, wrapped to 180) as a fraction of a day.
                                 double longitude = Math.abs((AbstractNavItem.getNavLocation(
                                         entity.getEyePosition())[AbstractNavItem.NavSelection.LONGITUDE.ordinal()] % 180) / 180);
 
@@ -154,6 +164,7 @@ public final class FirmacivClientEvents {
                         }
 
 
+                        // Same damped needle wobble as the vanilla clock item property.
                         private double wobble(Level level, double p_117905_) {
                             if (level.getGameTime() != this.lastUpdateTick) {
                                 this.lastUpdateTick = level.getGameTime();

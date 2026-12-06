@@ -1,11 +1,8 @@
 package dev.travelboy.firmacivport.common.menu;
 
 import dev.travelboy.firmacivport.common.entity.compartment.LargeVesselCompartmentEntity;
-import net.dries007.tfc.common.blockentities.BarrelBlockEntity;
 import net.dries007.tfc.common.blockentities.LargeVesselBlockEntity;
 
-import net.dries007.tfc.common.component.heat.HeatCapability;
-import net.dries007.tfc.common.component.heat.IHeat;
 import net.dries007.tfc.common.container.ButtonHandlerContainer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -20,6 +17,11 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.Nullable;
 
+/**
+ * Container menu for a {@link LargeVesselCompartmentEntity}: a 3 by 3 grid like the TFC large vessel, then the
+ * player inventory. Vessel slots are locked while the vessel is sealed. Implements TFC
+ * {@link ButtonHandlerContainer} so the seal button on the screen toggles the seal on the server.
+ */
 public class LargeVesselCompartmentMenu extends AbstractContainerMenu implements ButtonHandlerContainer {
 
     private final LargeVesselCompartmentEntity vesselCompartment;
@@ -44,6 +46,7 @@ public class LargeVesselCompartmentMenu extends AbstractContainerMenu implements
         this.addPlayerInventorySlots(inventory);
     }
 
+    // Client side factory: the open menu buffer holds only the compartment entity id as a VarInt.
     static LargeVesselCompartmentMenu fromNetwork(final int windowId, final Inventory inventory,
             final FriendlyByteBuf friendlyByteBuf) {
         final Entity entity = inventory.player.level().getEntity(friendlyByteBuf.readVarInt());
@@ -72,15 +75,12 @@ public class LargeVesselCompartmentMenu extends AbstractContainerMenu implements
                 return ItemStack.EMPTY;
             }
 
-            final @Nullable IHeat heat = HeatCapability.get(slotStack);
-            final int containerSlot = java.util.Optional.ofNullable(slotStack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM))
-                    .isPresent() && heat != null && heat.getTemperature() == 0 ? BarrelBlockEntity.SLOT_FLUID_CONTAINER_IN : BarrelBlockEntity.SLOT_ITEM;
-
-            if (slotIndex < BarrelBlockEntity.SLOTS) {
-                if (!this.moveItemStackTo(slotStack, BarrelBlockEntity.SLOTS, this.slots.size(), true)) {
+            // The vessel's slots come first, then the player inventory (as in TFC's large vessel).
+            if (slotIndex < LargeVesselBlockEntity.SLOTS) {
+                if (!this.moveItemStackTo(slotStack, LargeVesselBlockEntity.SLOTS, this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (!this.moveItemStackTo(slotStack, containerSlot, containerSlot + 1, false)) {
+            } else if (!this.moveItemStackTo(slotStack, 0, LargeVesselBlockEntity.SLOTS, false)) {
                 return ItemStack.EMPTY;
             }
 

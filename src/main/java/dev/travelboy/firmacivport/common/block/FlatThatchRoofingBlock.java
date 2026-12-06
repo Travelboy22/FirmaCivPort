@@ -29,6 +29,11 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+/**
+ * Flat thatch roofing ({@code thatch_roofing_slab}). A vanilla {@link SlabBlock} with TFC thatch behaviour: no
+ * collision, slows entities by the TFC thatch movement multiplier and blocks rain via {@link IBlockRain}. Using TFC
+ * straw on it replaces it with {@code THATCH_ROOFING_STAIRS}.
+ */
 public class FlatThatchRoofingBlock extends SlabBlock implements IForgeBlockExtension, IFluidLoggable, ISlowEntities, IBlockRain  {
 
     public static final FluidProperty FLUID;

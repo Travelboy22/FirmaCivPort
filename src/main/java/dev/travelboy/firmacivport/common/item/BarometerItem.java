@@ -8,6 +8,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+/**
+ * Barometer: a {@link AbstractNavItem} that reports altitude relative to sea level when used.
+ */
 public class BarometerItem extends AbstractNavItem {
     public BarometerItem(Properties pProperties) {
         super(pProperties);

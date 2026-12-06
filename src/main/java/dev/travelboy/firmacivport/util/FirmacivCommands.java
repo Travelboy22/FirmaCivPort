@@ -18,6 +18,10 @@ import net.neoforged.neoforge.common.util.Lazy;
 
 import net.dries007.tfc.util.Helpers;
 
+/**
+ * Registers the {@code /firmacivport} command tree (currently only the {@link NavigationCommand} subcommand).
+ * Called from {@code ForgeEventHandler} on the NeoForge {@code RegisterCommandsEvent}.
+ */
 @SuppressWarnings("unused")
 public final class FirmacivCommands
 {

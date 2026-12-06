@@ -25,6 +25,12 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/**
+ * Stair based roofing block with a squared off sloped outline instead of the vanilla stair step. Used directly for
+ * the per wood roofing blocks in {@link FirmacivBlocks} and as the base of {@link AngledThatchRoofingBlock}.
+ * Shapes are always built from the bottom slab plus corner octets, so the {@code HALF} state does not change the
+ * outline.
+ */
 public class SquaredAngleBlock extends StairBlock {
    protected static final VoxelShape TOP_AABB = Block.box(0.0, 8.0, 0.0, 16.0, 16.0, 16.0);
    protected static final VoxelShape BOTTOM_AABB = Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
@@ -33,7 +39,9 @@ public class SquaredAngleBlock extends StairBlock {
    protected static final VoxelShape OCTET_PPN = Block.box(8.0, 8.0, 0.0, 16.0, 16.0, 8.0);
    protected static final VoxelShape OCTET_PPP = Block.box(8.0, 8.0, 8.0, 16.0, 16.0, 16.0);
    protected static final VoxelShape[] BOTTOM_SHAPES = makeRoofShapes(BOTTOM_AABB, OCTET_NPN, OCTET_PPN, OCTET_NPP, OCTET_PPP);
-   private static final int[] SHAPE_BY_STATE = new int[]{12, 5, 3, 10, 14, 13, 7, 11, 13, 7, 11, 14, 8, 4, 1, 2, 4, 1, 2, 8};
+   // Indexed by StairsShape ordinal * 4 + facing 2D value (see getShapeIndex); each value is a corner bitfield
+   // into BOTTOM_SHAPES (1 = NW, 2 = NE, 4 = SW, 8 = SE).
+   private static final int[] SHAPE_BY_STATE =new int[]{12, 5, 3, 10, 14, 13, 7, 11, 13, 7, 11, 14, 8, 4, 1, 2, 4, 1, 2, 8};
 
    public SquaredAngleBlock(BlockState pBaseState, Properties pProperties) {
       super(pBaseState, pProperties);

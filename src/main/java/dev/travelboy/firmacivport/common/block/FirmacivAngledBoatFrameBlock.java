@@ -13,7 +13,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import java.util.*;
 
+/**
+ * Empty angled watercraft frame. Extends alekiships {@link AngledBoatFrameBlock} but replaces its data map lookup
+ * with a plain item to block map filled by {@code TFCWood.registerFrames()}: using TFC planks on it swaps in the
+ * matching {@link FirmacivAngledWoodenBoatFrameBlock}. When the server config wood restriction is on, only items
+ * tagged as hard wood are accepted.
+ */
 public class FirmacivAngledBoatFrameBlock extends AngledBoatFrameBlock {
+    // Planks item to wooden frame block; filled once during common setup, keyed by item identity.
     private final Map<Item, Block> frames = new IdentityHashMap<>();
     public FirmacivAngledBoatFrameBlock(Properties properties) { super(properties); }
     public void registerFrame(Item item, Block frame) { frames.put(item, frame); }

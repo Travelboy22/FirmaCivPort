@@ -25,9 +25,15 @@ import java.util.Locale;
 
 import static dev.travelboy.firmacivport.Firmaciv.MOD_ID;
 
+/**
+ * Deferred register for every entity type in the port: one rowboat, sloop, sloop under construction and dugout
+ * canoe per {@link TFCWood}, plus the kayak, the cannon and the three TFC storage compartments. Entity ids are
+ * {@code firmacivport:<kind>/<wood>} for the per-wood types.
+ */
 public final class FirmacivEntities {
 
     private static final int LARGE_VEHICLE_TRACKING = 20;
+    // Client tracking range in chunks; currently unused.
     private static final int VEHICLE_HELPER_TRACKING = LARGE_VEHICLE_TRACKING + 1;
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(
             Registries.ENTITY_TYPE, MOD_ID);

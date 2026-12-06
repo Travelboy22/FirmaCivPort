@@ -16,6 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
 
+/**
+ * Injects at the head of vanilla {@code FlowingFluid#getNewLiquid} so narrow canals dug at sea level can form
+ * new source blocks, using {@link Helper#canalSourceCreation}. If the helper returns empty, vanilla logic runs.
+ */
 @Mixin(FlowingFluid.class)
 public abstract class FlowingFluidMixin {
 

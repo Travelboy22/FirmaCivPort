@@ -658,6 +658,8 @@ public class TFCBarrelCompartmentEntity extends AbstractCompartmentEntity implem
         this.inventory.setStackInSlot(BarrelBlockEntity.SLOT_ITEM, visibleStack);
     }
 
+    // Spawn data (IEntityWithComplexSpawn) gives new trackers the fluid, the visible item slot and the recipe tick;
+    // later changes arrive through ClientBoundBarrelCompartmentUpdatePacket and syncContents.
     @Override
     public void writeSpawnData(final net.minecraft.network.RegistryFriendlyByteBuf buffer) {
         FluidStack.OPTIONAL_STREAM_CODEC.encode(buffer, this.inventory.getFluid());

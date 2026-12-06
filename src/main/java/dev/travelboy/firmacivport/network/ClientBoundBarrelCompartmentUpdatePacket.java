@@ -11,6 +11,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 
+/**
+ * Server to client payload that syncs a barrel compartment's fluid and visible item stack so the
+ * client can render them. Sent by {@link TFCBarrelCompartmentEntity} to every player tracking the
+ * entity, registered in {@link PacketHandler}, and applied on the client main thread through
+ * {@link TFCBarrelCompartmentEntity#syncContents}. Wire format: entity id (int), optional fluid
+ * stack, optional item stack.
+ */
 public final class ClientBoundBarrelCompartmentUpdatePacket implements CustomPacketPayload {
     public static final Type<ClientBoundBarrelCompartmentUpdatePacket> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Firmaciv.MOD_ID, "barrel_update"));
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientBoundBarrelCompartmentUpdatePacket> CODEC = StreamCodec.ofMember(ClientBoundBarrelCompartmentUpdatePacket::encoder, ClientBoundBarrelCompartmentUpdatePacket::new);

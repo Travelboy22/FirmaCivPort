@@ -19,7 +19,10 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 /**
- * Copied from my TFC PR before alc closed it. Includes improvements made before I had noticed
+ * JEI transfer info for {@link BarrelCompartmentMenu}: moves a recipe's item ingredient into the
+ * barrel's item slot from the player inventory slots that follow the barrel slots. Transfer is
+ * refused while the barrel is sealed. Originally written for an unmerged TFC pull request and
+ * copied here; wrapped by {@link FluidIgnoringRecipeTransferHandler} in {@code JEIIntegration}.
  */
 public class BarrelTransferInfo<R> implements IRecipeTransferInfo<BarrelCompartmentMenu, R> {
 

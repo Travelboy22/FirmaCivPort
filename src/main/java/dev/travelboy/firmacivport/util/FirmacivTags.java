@@ -7,6 +7,10 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
+/**
+ * Block and item tag keys used by the port. Most live in the {@code firmacivport} namespace; a few point
+ * at existing TFC or vanilla tags (saws, axes, fired large vessels, barrels).
+ */
 public final class FirmacivTags {
 
     public static class Blocks {

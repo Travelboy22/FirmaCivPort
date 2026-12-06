@@ -18,6 +18,11 @@ import net.neoforged.neoforge.server.command.EnumArgument;
 
 import java.util.Objects;
 
+/**
+ * Builds the {@code /firmacivport navigation <pos> <type>} subcommand (permission level 2). It prints the
+ * reading a navigation item of the given {@link AbstractNavItem.NavType} would give at {@code pos} to the
+ * executing player, so it must be run by a player.
+ */
 public class NavigationCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> create() {

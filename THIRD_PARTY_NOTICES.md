@@ -1,32 +1,28 @@
-This project is distributed under the MIT license in LICENSE.txt.
+# Third-party notices
 
-The roof shape implementation in
-src/main/java/com/alekiponi/firmaciv/common/block/SquaredAngleBlock.java and
-the three assets/firmaciv/models/block/roofing*.json parent models are adapted
-from alekiponi's AlekiRoofs 1.0.1-1.20.1, whose distributed mod metadata declares
-an MIT license. These are included locally so that an AlekiRoofs runtime
-installation is not needed.
+This mod is an unofficial NeoForge 1.21.1 port of other people's work. All of it is MIT licensed; the full license
+text is in `LICENSE.txt` and is also shipped inside the jar.
 
-The boat variant, construction, multiblock and entity loot data are adapted
-from aleki's Nifty Ships 2.0.0 (dev/1.21), by Hyper Dash/alekiponi.
+## Firma: Civilization
+- By alekiponi, with Traister101 and EERussianGuy. https://gitlab.com/alekiponi1/FirmaCiv
+- Copyright (c) 2022 Hyper Dash. MIT.
+- Nearly all code, models, textures, data and the field guide entries in this project come from it.
+
+## First 1.21.1 port of Firma: Civilization
+- By izharus. https://github.com/izharus/FirmaCiv (branch `port/1.21.1`, commit 3c763ff1)
+- Released under the same MIT license. This project starts from that commit; its fixes are kept.
+
+## aleki's Nifty Ships (bundled)
+- By alekiponi and Traister101. https://gitlab.com/alekiponi1/alekiships
+- Copyright (c) 2022 Hyper Dash. MIT. Its own license is in `alekiships/LICENSE.txt` and inside the bundled jar.
+- Bundled unmodified from branch `dev/1.21`, commit e85245038bee38c1e9f79bacc249d740e187a3ab, built from the source in
+  `alekiships/` and included with NeoForge's jar-in-jar. Fixes for that development build are applied by this mod's
+  mixins, not by editing the library.
+- The boat variant, construction, multiblock and entity loot data in this project are adapted from it.
+
+## AlekiRoofs
+- By alekiponi. Its distributed mod metadata declares an MIT license.
+- `SquaredAngleBlock` and the three `assets/firmacivport/models/block/roofing*.json` parent models are adapted from
+  AlekiRoofs 1.0.1 for 1.20.1, so a separate AlekiRoofs install is not needed.
+
 The anchor item model overrides its missing particle texture.
-
-Copyright (c) 2022 Hyper Dash
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.

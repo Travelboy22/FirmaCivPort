@@ -15,6 +15,12 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
 
+/**
+ * The 20 TFC wood types as boat and canoe materials. Each constant wraps a TFC {@link Wood} and supplies its
+ * lumber (railing), stripped log and planks (deck), plus the per-wood canoe, rowboat and sloop entity types.
+ * {@link #registerFrames()} runs in common setup and links each wood's planks to its wooden boat frame blocks
+ * and its stripped log to its canoe component block.
+ */
 public enum TFCWood implements CanoeMaterial, BoatMaterial {
     ACACIA(Wood.ACACIA),
     ASH(Wood.ASH),

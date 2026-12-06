@@ -9,7 +9,6 @@
     },
     {
       "type": "patchouli:image",
-
       "images": [
         "firmacivport:textures/gui/book/boats.png"
       ],
@@ -32,7 +31,8 @@
       "type": "patchouli:text",
       "title": "Boats as Items",
       "text": "They don't exist! With the exception of the kayak, if you break a boat, it will only drop some of its ingredients! This means you'll need a kayak if you want to carry a boat over land, and it also means you might want to build a dock for your larger vessels."
-    },{
+    },
+    {
       "type": "patchouli:image",
       "images": [
         "firmacivport:textures/gui/book/items.png"
@@ -76,7 +76,7 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Anchors and Windlasses",
+      "title": "Anchors",
       "text": "Large boats have anchors, which can be used to completely stop the boat, provided the anchor is seated in the seafloor and no sails are deployed. The boat will still turn in the wind while it's at anchor. Look for the anchor icon located at the windlass (anchor winch) and press $(item)$(k:key.use)$() to lower and raise the anchor."
     },
     {

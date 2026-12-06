@@ -15,7 +15,18 @@ import net.minecraft.world.level.material.FluidState;
 
 import java.util.Optional;
 
+/**
+ * Shared static helpers. {@link #canalSourceCreation} lets water form new source blocks in narrow canals
+ * dug at sea level (called from {@code FlowingFluidMixin} and {@code FluidHelpersMixin}); the other methods
+ * add food exhaustion for players paddling, rowing or sailing alekiships boats.
+ */
 public class Helper {
+    /**
+     * Returns a new source block for {@code pPos} when the server config allows it, the position is one block
+     * below sea level, a horizontal neighbour and a block beside that neighbour are both sources, and the gap is
+     * closed by solid blocks within two blocks on each side across the flow. Otherwise returns empty and the
+     * normal fluid logic runs.
+     */
     public static Optional<FluidState> canalSourceCreation(FlowingFluid self, Level pLevel, BlockPos pPos, BlockState pBlockState){
 
         // TODO check to see if there's a large enough volume to spread horizontally?
@@ -47,17 +58,17 @@ public class Helper {
                         if (fluidstate1.getType().isSame((FlowingFluid) (Object) self) && ((FlowingFluidAccessor)self).invoke$canPassThroughWall(cw, pLevel, pPos, pBlockState, blockpos1, blockstate1)) {
                             if (fluidstate1.isSource() && net.neoforged.neoforge.event.EventHooks.canCreateFluidSource(pLevel, blockpos1, blockstate1)) {
                                 BlockState blockstate3 = pLevel.getBlockState(pPos.below());
-                                FluidState fluidstate3 = blockstate1.getFluidState();
+                                FluidState fluidstate3 = blockstate3.getFluidState();
                                 if (blockstate3.isSolid() || fluidstate3.getType().isSame((Fluid)(Object)self)) {
                                     //cir.setReturnValue(this.getSource(false));
                                     flag = true;
                                     from = direction;
                                 }
                             }
-                        } else if (fluidstate2.getType().isSame((FlowingFluid) (Object) self) && ((FlowingFluidAccessor)self).invoke$canPassThroughWall(cw, pLevel, pPos, pBlockState, blockpos2, blockstate2)) {
+                        } else if (fluidstate2.getType().isSame((FlowingFluid) (Object) self) && ((FlowingFluidAccessor)self).invoke$canPassThroughWall(ccw, pLevel, pPos, pBlockState, blockpos2, blockstate2)) {
                             if (fluidstate2.isSource() && net.neoforged.neoforge.event.EventHooks.canCreateFluidSource(pLevel, blockpos2, blockstate2)) {
                                 BlockState blockstate3 = pLevel.getBlockState(pPos.below());
-                                FluidState fluidstate3 = blockstate1.getFluidState();
+                                FluidState fluidstate3 = blockstate3.getFluidState();
                                 if (blockstate3.isSolid() || fluidstate3.getType().isSame((Fluid)(Object)self)) {
 
                                     flag = true;
@@ -107,6 +118,7 @@ public class Helper {
         if (thisBoat.getControllingPassenger() instanceof Player player
                 && thisBoat.getDeltaMovement().multiply(1,0,1).length() > 0){
             if (thisBoat.getPilotCompartment() != null && Helper.hasAnyInput(thisBoat.getPilotCompartment())){
+                // Horizontal speed in hundredths of a block per tick, so exhaustion scales with speed.
                 float k = Math.round(thisBoat.getDeltaMovement().multiply(1,0,1).length() * 100.0F);
                 if (k > 0) {
                     player.causeFoodExhaustion(factor * k * 0.01F);

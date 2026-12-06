@@ -24,6 +24,12 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.loading.FMLEnvironment;
 import org.slf4j.Logger;
 
+/**
+ * NeoForge entry point for the Firma: Civilization port. The constructor registers every deferred register
+ * (tabs, wind model serializer, items, blocks, block entities, entities, compartment serializers, menus) on the
+ * mod event bus, loads the config and network payloads, and wires up client-only events on the physical client.
+ * Common setup then registers the TFC boat interaction and the plank to boat frame and log to canoe mappings.
+ */
 @Mod(Firmaciv.MOD_ID)
 public final class Firmaciv {
     public static final String MOD_ID = "firmacivport";
@@ -53,6 +59,7 @@ public final class Firmaciv {
     }
 
     private void setup(final FMLCommonSetupEvent event) {
+        // Both calls fill plain, non thread safe maps, so they run on the main thread via enqueueWork.
         event.enqueueWork(() -> {
             FirmacivInteractionManager.init();
             TFCWood.registerFrames();

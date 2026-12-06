@@ -9,7 +9,6 @@
     },
     {
       "type": "patchouli:image",
-
       "images": [
         "firmacivport:textures/gui/book/boats.png"
       ],
@@ -32,7 +31,8 @@
       "type": "patchouli:text",
       "title": "Човни як предмети",
       "text": "Їх не існує! За винятком байдарки, якщо ви зламаєте човен, впаде лише частина деяких його інгредієнтів! Це означає, що вам знадобиться байдарка, якщо ви хочете перевозити човен по суші, а також це означає, що ви можете побудувати причал для великих суден."
-    },{
+    },
+    {
       "type": "patchouli:image",
       "images": [
         "firmacivport:textures/gui/book/items.png"

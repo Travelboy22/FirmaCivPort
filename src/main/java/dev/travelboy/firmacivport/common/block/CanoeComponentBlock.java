@@ -35,7 +35,15 @@ import java.util.IdentityHashMap;
 import java.util.stream.Stream;
 
 
+/**
+ * Dugout canoe work piece, one block per {@link CanoeMaterial} wood, made by sawing a horizontal stripped TFC log
+ * that sits in a row of three (see {@code BlockEventHandler}). {@code CANOE_CARVED} tracks progress: 1 to 5 sawing,
+ * 5 to 11 axe carving, 11 ready to light, 12 burning (smoke particles, timed by {@link CanoeComponentBlockEntity}),
+ * 13 finished. When three finished pieces line up, {@link #trySpawnCanoe} removes them and spawns a
+ * {@link CanoeEntity}.
+ */
 public class CanoeComponentBlock extends BaseEntityBlock {
+    // 1.21 requires a MapCodec per block class; the wood is stored as its TFCWood serialized name.
     @Override protected com.mojang.serialization.MapCodec<CanoeComponentBlock> codec() {
         return com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(instance -> instance.group(
             propertiesCodec(), net.minecraft.util.StringRepresentable.fromEnum(dev.travelboy.firmacivport.util.TFCWood::values).fieldOf("wood")
@@ -323,6 +331,7 @@ public class CanoeComponentBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState,
             BlockEntityType<T> pBlockEntityType) {
+        if (pLevel.isClientSide) return null;
         return createTickerHelper(pBlockEntityType, FirmacivBlockEntities.CANOE_COMPONENT_BLOCK_ENTITY.get(),
                 CanoeComponentBlockEntity::serverTick);
     }
@@ -361,6 +370,7 @@ public class CanoeComponentBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
+        // END marks the two ends of the row; FACING on an end piece points outward along AXIS (set by setEndPieces).
         pBuilder.add(FACING);
         pBuilder.add(AXIS);
         pBuilder.add(CANOE_CARVED);
@@ -369,6 +379,7 @@ public class CanoeComponentBlock extends BaseEntityBlock {
 
     @Override
     public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pIsMoving) {
+        // Breaking an unfinished piece also breaks its direct neighbours on the same axis.
         if (pState.hasBlockEntity() && (!pState.is(pNewState.getBlock()) || !pNewState.hasBlockEntity())) {
             pLevel.removeBlockEntity(pPos);
         }

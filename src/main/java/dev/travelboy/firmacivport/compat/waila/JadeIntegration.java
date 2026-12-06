@@ -10,6 +10,12 @@ import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 
+/**
+ * Jade (Waila) client plugin. Shows the sealed recipe, seal date and time left for barrel
+ * compartments, and renames TFC chest, barrel and large vessel compartments to
+ * "Block Compartment" using the alekiships {@link BlockCompartmentProvider} or this mod's
+ * {@link TFCChestCompartmentProvider}.
+ */
 @WailaPlugin
 public final class JadeIntegration implements IWailaPlugin {
 
