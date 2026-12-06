@@ -8,3 +8,6 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
 }
 rootProject.name = 'firmaciv'
+
+// aleki's Nifty Ships 2.0.0 (dev/1.21) source, bundled into this mod's jar.
+includeBuild('alekiships')

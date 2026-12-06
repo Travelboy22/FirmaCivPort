@@ -4,9 +4,9 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.107'
 }
 
-group = 'com.alekiponi'
-version = modVersion
-base.archivesName = "FirmaCivilization-${minecraftVersion}"
+version = "${mod_version}+${minecraft_version}"
+group = 'dev.travelboy.firmacivport'
+base.archivesName = mod_id
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 sourceSets { gameTest }
@@ -16,8 +16,40 @@ configurations {
 }
 dependencies { gameTestImplementation sourceSets.main.output }
 
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    exclusiveContent {
+        forRepository { maven { url = 'https://www.cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+}
+
+// aleki's Nifty Ships 2.0.0 has no public 1.21.1 release. Its source (dev/1.21, pinned commit) lives in
+// alekiships/ and is built as an included build; the jar is bundled into ours (jar-in-jar, see below).
+def shipsBuild = gradle.includedBuild('alekiships')
+def shipsJar = file("alekiships/build/libs/aleki's Nifty Ships-mc1.21.1-${alekiships_version}.jar")
+
+dependencies {
+    implementation "maven.modrinth:terrafirmacraft:${tfc_version}"
+    implementation files(shipsJar)
+    runtimeOnly "maven.modrinth:patchouli:${patchouli_version}"
+    compileOnly 'mezz.jei:jei-1.21.1-neoforge-api:19.25.0.321'
+    compileOnly 'mezz.jei:jei-1.21.1-common-api:19.25.0.321'
+    if (!project.hasProperty('noJei')) {
+        runtimeOnly 'mezz.jei:jei-1.21.1-neoforge:19.25.0.321'
+    }
+    compileOnly 'curse.maven:jade-324717:5591256'
+}
+
+tasks.named('compileJava') { dependsOn shipsBuild.task(':jar') }
+
 neoForge {
-    version = neoForgeVersion
+    version = neo_version
     addModdingDependenciesTo sourceSets.gameTest
     parchment {
         minecraftVersion = '1.21.1'
@@ -27,82 +59,65 @@ neoForge {
         client {
             client()
             gameDirectory = file('run/client')
-            if (providers.gradleProperty('portSmokeTest').isPresent()) {
-                programArguments.addAll('--quickPlaySingleplayer', 'FirmaCivPortSmoke')
-                systemProperty 'firmaciv.smokeTest', 'true'
-            }
         }
         gameTestServer {
-            type = "gameTestServer"
+            type = 'gameTestServer'
             sourceSet = sourceSets.gameTest
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'firmaciv'
-            systemProperty 'neoforge.gameTestServer', 'true'
-            gameDirectory = file("run/gametest")
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            gameDirectory = file('run/gametest')
         }
         server {
             server()
             gameDirectory = file('run/server')
             programArgument '--nogui'
         }
+        configureEach { logLevel = org.slf4j.event.Level.INFO }
     }
     mods {
-        firmaciv {
+        "${mod_id}" {
             sourceSet sourceSets.main
             sourceSet sourceSets.gameTest
         }
     }
 }
 
-repositories {
-    mavenCentral()
-    maven { url = 'https://maven.blamejared.com' }
-    maven { url = 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
-    ivy {
-        url = 'https://github.com/TerraFirmaCraft/TerraFirmaCraft/releases/download'
-        patternLayout { artifact 'v[revision]/TerraFirmaCraft-NeoForge-1.21.1-[revision].[ext]' }
-        metadataSources { artifact() }
-        content { includeModule 'net.dries007.tfc', 'TerraFirmaCraft' }
-    }
-}
-
-def shipsJar = file(providers.gradleProperty('alekiShipsJar').getOrElse("../alekiships/build/libs/aleki's Nifty Ships-mc1.21.1-2.0.0.jar"))
-if (!shipsJar.isFile()) {
-    throw new GradleException("Build AlekiShips 2.0.0 for 1.21.1 or pass -PalekiShipsJar=/path/to/alekiships.jar")
-}
-
-dependencies {
-    implementation "net.dries007.tfc:TerraFirmaCraft:${tfcVersion}@jar"
-    implementation files(shipsJar)
-    runtimeOnly 'vazkii.patchouli:Patchouli:1.21.1-92-NEOFORGE'
-    compileOnly 'mezz.jei:jei-1.21.1-neoforge-api:19.25.0.321'
-    compileOnly 'mezz.jei:jei-1.21.1-common-api:19.25.0.321'
-    runtimeOnly 'mezz.jei:jei-1.21.1-neoforge:19.25.0.321'
-    implementation 'curse.maven:jade-324717:5591256'
-}
-
 sourceSets.main.resources.srcDir 'src/generated/resources'
 processResources {
-    inputs.property 'version', project.version
-    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+    def props = [version: mod_version, alekiships_version: alekiships_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
 }
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.compilerArgs += ['-Xmaxerrs', '1000']
 }
 
-// The smoke test only replaces its own disposable world, never a player's save.
-tasks.register('preparePortSmokeWorld', Sync) {
-    from('run/gametest/world') { include 'level.dat' }
-    into('run/client/saves/FirmaCivPortSmoke')
-    doFirst {
-        if (!file('run/gametest/world/level.dat').isFile()) {
-            throw new GradleException('Run runGameTestServer before the client smoke test.')
-        }
+// Jar-in-jar: NeoForge loads META-INF/jarjar/*.jar listed in metadata.json as separate mods. If a pack
+// also has a standalone alekiships jar, NeoForge picks one version that fits every declared range.
+def jarJarMeta = layout.buildDirectory.file('generated/jarjar/META-INF/jarjar/metadata.json')
+def writeJarJarMeta = tasks.register('writeJarJarMetadata') {
+    def v = alekiships_version
+    def range = alekiships_range
+    inputs.property 'v', v
+    inputs.property 'range', range
+    outputs.file jarJarMeta
+    doLast {
+        def f = jarJarMeta.get().asFile
+        f.parentFile.mkdirs()
+        f.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([jars: [[
+            identifier: [group: 'com.alekiponi.alekiships', artifact: 'alekiships'],
+            version: [range: range, artifactVersion: v],
+            path: "META-INF/jarjar/alekiships-${v}.jar".toString(),
+            isObfuscated: false
+        ]]]))
     }
 }
-if (providers.gradleProperty('portSmokeTest').isPresent()) {
-    tasks.named('runClient') { dependsOn 'preparePortSmokeWorld' }
-}
-tasks.named('jar') {
+tasks.named('jar', Jar) {
+    dependsOn shipsBuild.task(':jar'), writeJarJarMeta
     from(files('LICENSE.txt', 'THIRD_PARTY_NOTICES.md')) { into 'META-INF' }
+    from(layout.buildDirectory.dir('generated/jarjar'))
+    from(shipsJar) {
+        into 'META-INF/jarjar'
+        rename { "alekiships-${alekiships_version}.jar" }
+    }
 }
