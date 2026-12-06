@@ -15,7 +15,13 @@
     "LeashableMixin",
     "VehiclePartAttachmentMixin",
     "HullClickForwardMixin",
-    "CannonMountMixin"
+    "CannonMountMixin",
+    "SeatPassengerHeightMixin",
+    "EmptySeatSaveMixin",
+    "CompartmentAccessor",
+    "CompartmentLifespanMixin",
+    "MooringKnotMixin",
+    "MultiCleatMooringKnotMixin"
   ],
   "client": [
     "DeckMovementMixin"
