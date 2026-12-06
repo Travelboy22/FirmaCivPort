@@ -1,0 +1,75 @@
+package com.alekiponi.alekiships.util;
+
+import com.alekiponi.alekiships.AlekiShips;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Fluid;
+
+public final class AlekiShipsTags {
+
+
+    public static final class Blocks {
+        public static final TagKey<Block> PLANTS_THAT_GET_MOWED = create("plants_that_get_mowed");
+        /**
+         * The breakable ice
+         */
+        public static final TagKey<Block> BREAKABLE_ICE = create("breakable_ice");
+
+        public static final TagKey<Block> WOODEN_WATERCRAFT_FRAMES = create("wooden_watercraft_frames");
+
+        private static TagKey<Block> create(final String id) {
+            return TagKey.create(Registries.BLOCK, AlekiShips.location(id));
+        }
+    }
+
+    public static final class Items {
+        /**
+         * Tag for items which are consumed for the sloop icebreaker upgrade
+         */
+        public static final TagKey<Item> ICEBREAKER_UPGRADES = create("icebreaker_upgrades");
+
+        public static TagKey<Item> create(final String id) {
+            return TagKey.create(Registries.ITEM, AlekiShips.location(id));
+        }
+    }
+
+    public static final class Entities {
+        /**
+         * Vehicle helpers such as our collision entities
+         */
+        public static final TagKey<EntityType<?>> VEHICLE_HELPERS = create("vehicle_helpers");
+        /**
+         * All compartments
+         */
+        public static final TagKey<EntityType<?>> COMPARTMENTS = create("compartments");
+
+        public static TagKey<EntityType<?>> create(final String id) {
+            return TagKey.create(Registries.ENTITY_TYPE, AlekiShips.location(id));
+        }
+    }
+
+    public static final class Fluids {
+        /**
+         * The tag containing all fluids we consider "paint removers"
+         */
+        public static final TagKey<Fluid> PAINT_REMOVER = create("paint_remover");
+
+        public static TagKey<Fluid> create(final String id) {
+            return TagKey.create(Registries.FLUID, AlekiShips.location(id));
+        }
+    }
+
+    public static final class Biomes {
+        public static final TagKey<Biome> HAS_UNFINISHED_ROWBOAT_STRUCTURE = create("has_structure/unfinished_rowboat");
+        public static final TagKey<Biome> HAS_UNFINISHED_SLOOP_STRUCTURE = create("has_structure/unfinished_sloop");
+
+        private static TagKey<Biome> create(final String id) {
+            return TagKey.create(Registries.BIOME, AlekiShips.location(id));
+        }
+    }
+}

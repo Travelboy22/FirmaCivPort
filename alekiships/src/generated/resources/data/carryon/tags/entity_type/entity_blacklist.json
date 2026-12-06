@@ -1,0 +1,10 @@
+{
+  "values": [
+    "alekiships:cannonball",
+    "alekiships:rowboat",
+    "alekiships:sloop",
+    "#alekiships:vehicle_helpers",
+    "#alekiships:compartments",
+    "alekiships:construction_sloop"
+  ]
+}

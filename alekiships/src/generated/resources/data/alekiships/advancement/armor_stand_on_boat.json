@@ -1,0 +1,28 @@
+{
+  "parent": "alekiships:rowboat_completed",
+  "criteria": {
+    "armorstand": {
+      "trigger": "alekiships:armor_stand_on_boat"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.alekiships.armor_stand_on_boat.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:armor_stand"
+    },
+    "title": {
+      "translate": "advancements.alekiships.armor_stand_on_boat.title"
+    }
+  },
+  "requirements": [
+    [
+      "armorstand"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

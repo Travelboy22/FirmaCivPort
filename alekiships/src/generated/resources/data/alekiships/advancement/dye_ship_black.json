@@ -1,0 +1,28 @@
+{
+  "parent": "alekiships:sloop_completed",
+  "criteria": {
+    "dye": {
+      "trigger": "alekiships:dye_ship_black"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.alekiships.dye_ship_black.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.alekiships.dye_ship_black.title"
+    }
+  },
+  "requirements": [
+    [
+      "dye"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

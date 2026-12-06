@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/smelt_iron",
+  "criteria": {
+    "has_cannon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "alekiships:cannon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.alekiships.cannon.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "alekiships:cannon"
+    },
+    "title": {
+      "translate": "advancements.alekiships.cannon.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_cannon"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

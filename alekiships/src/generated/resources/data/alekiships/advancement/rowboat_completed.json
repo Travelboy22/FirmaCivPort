@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:story/smelt_iron",
+  "criteria": {
+    "rowboat": {
+      "trigger": "alekiships:rowboat_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.alekiships.rowboat_completed.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "alekiships:rowboat_icon_only"
+    },
+    "title": {
+      "translate": "advancements.alekiships.rowboat_completed.title"
+    }
+  },
+  "requirements": [
+    [
+      "rowboat"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

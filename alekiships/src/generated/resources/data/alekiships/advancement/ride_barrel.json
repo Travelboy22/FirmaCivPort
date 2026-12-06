@@ -1,0 +1,27 @@
+{
+  "parent": "alekiships:rowboat_completed",
+  "criteria": {
+    "barrel": {
+      "trigger": "alekiships:ride_barrel"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.alekiships.ride_barrel.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:barrel"
+    },
+    "title": {
+      "translate": "advancements.alekiships.ride_barrel.title"
+    }
+  },
+  "requirements": [
+    [
+      "barrel"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "alekiships:rowboat_completed",
+  "criteria": {
+    "broadside": {
+      "trigger": "alekiships:full_broadside"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.alekiships.full_broadside.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "alekiships:cannonball"
+    },
+    "title": {
+      "translate": "advancements.alekiships.full_broadside.title"
+    }
+  },
+  "requirements": [
+    [
+      "broadside"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

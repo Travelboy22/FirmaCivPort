@@ -1,0 +1,26 @@
+{
+  "parent": "alekiships:rowboat_completed",
+  "criteria": {
+    "sloop": {
+      "trigger": "alekiships:sloop_completed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.alekiships.sloop_completed.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "alekiships:sloop_icon_only"
+    },
+    "title": {
+      "translate": "advancements.alekiships.sloop_completed.title"
+    }
+  },
+  "requirements": [
+    [
+      "sloop"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
