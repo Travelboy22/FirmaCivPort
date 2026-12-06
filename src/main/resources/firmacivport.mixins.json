@@ -13,7 +13,9 @@
     "CompartmentPlacementMixin",
     "CleatLeashMixin",
     "LeashableMixin",
-    "VehiclePartAttachmentMixin"
+    "VehiclePartAttachmentMixin",
+    "HullClickForwardMixin",
+    "CannonMountMixin"
   ],
   "client": [
     "DeckMovementMixin"

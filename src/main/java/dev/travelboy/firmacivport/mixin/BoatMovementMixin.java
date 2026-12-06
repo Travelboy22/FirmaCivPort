@@ -8,6 +8,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -72,11 +73,23 @@ public abstract class BoatMovementMixin extends AbstractVehicle {
     @Override public float lerpTargetYRot() { return lerpSteps > 0 ? (float) lerpYRot : getYRot(); }
     @Override public float lerpTargetXRot() { return lerpSteps > 0 ? (float) lerpXRot : getXRot(); }
 
-    @WrapWithCondition(method = "tick", at = {
-            @At(value = "INVOKE", target = "Lcom/alekiponi/alekiships/common/entity/vehicle/AbstractAlekiBoatEntity;tickWindInput()V"),
-            @At(value = "INVOKE", target = "Lcom/alekiponi/alekiships/common/entity/vehicle/AbstractAlekiBoatEntity;tickControlBoat()V")})
-    private boolean firmacivport$controlOwnedBoat(AbstractAlekiBoatEntity<?> boat) {
+    @WrapWithCondition(method = "tick", at = @At(value = "INVOKE",
+            target = "Lcom/alekiponi/alekiships/common/entity/vehicle/AbstractAlekiBoatEntity;tickWindInput()V"))
+    private boolean firmacivport$windOwnedBoat(AbstractAlekiBoatEntity<?> boat) {
         return !boat.level().isClientSide || boat.isControlledByLocalInstance();
+    }
+
+    /**
+     * The pilot's own client always runs the control tick. The sloop hands control to the server after
+     * {@code SloopEntity.NO_INPUT_THRESHOLD} idle ticks, and only the control tick resets that idle counter.
+     * Gating it on {@link #isControlledByLocalInstance()} (which includes the idle check) meant a pilot who sat
+     * still for 10 seconds could never take the helm back: the sheet stayed at 0 and rudder input was lost.
+     */
+    @WrapWithCondition(method = "tick", at = @At(value = "INVOKE",
+            target = "Lcom/alekiponi/alekiships/common/entity/vehicle/AbstractAlekiBoatEntity;tickControlBoat()V"))
+    private boolean firmacivport$controlOwnedBoat(AbstractAlekiBoatEntity<?> boat) {
+        return !boat.level().isClientSide || boat.isControlledByLocalInstance()
+                || boat.getControllingPassenger() instanceof Player pilot && pilot.isLocalPlayer();
     }
 
     @Inject(method = "tickFloatBoat", at = @At("HEAD"), cancellable = true)

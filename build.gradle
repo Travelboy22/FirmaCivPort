@@ -58,7 +58,7 @@ neoForge {
     runs {
         client {
             client()
-            gameDirectory = file('run/client')
+            gameDirectory = file('run')
         }
         gameTestServer {
             type = 'gameTestServer'

@@ -184,7 +184,7 @@ public class CanoeComponentBlock extends BaseEntityBlock {
                 .getValue(AXIS) == axis) {
 
             thisBlockState = thisBlockState.setValue(END, false);
-            pLevel.setBlock(pPos, thisBlockState, 4);
+            pLevel.setBlock(pPos, thisBlockState, Block.UPDATE_CLIENTS);
 
             setEndPieces(pLevel, blockPos1, canoeComponentBlock, positiveDir);
         } else {
@@ -198,7 +198,7 @@ public class CanoeComponentBlock extends BaseEntityBlock {
                         ((axis == Direction.Axis.X) ? Direction.WEST : Direction.NORTH));
             }
 
-            pLevel.setBlock(pPos, thisBlockState, 4);
+            pLevel.setBlock(pPos, thisBlockState, Block.UPDATE_CLIENTS);
         }
 
     }

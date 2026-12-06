@@ -11,7 +11,6 @@ import dev.travelboy.firmacivport.events.config.FirmacivConfig;
 import dev.travelboy.firmacivport.util.FirmacivCommands;
 import dev.travelboy.firmacivport.util.TFCWood;
 import net.dries007.tfc.common.commands.TFCCommands;
-import net.minecraft.client.gui.font.providers.UnihexProvider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.DimensionTypes;
 import net.minecraft.server.level.ServerLevel;
