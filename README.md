@@ -1,4 +1,4 @@
-# Firma: Civilization (Unofficial 1.21.1 Port)
+# Firma: Civilization (Unofficial Port)
 
 An **unofficial** port of [Firma: Civilization](https://gitlab.com/alekiponi1/FirmaCiv) by alekiponi to
 **Minecraft 1.21.1, NeoForge and TerraFirmaCraft 4.2**, made by Travelboy22.
