@@ -1,3 +1,13 @@
+# Firma: Civilization (Unofficial Port) 1.0.1 for Minecraft 1.21.1 (NeoForge)
+
+## Fixed
+- Sneaking and using a block with an empty hand works again everywhere, for example taking a pot off a TFC fire pit.
+  aleki's Nifty Ships ran its hull assembly check on every such click, showed "The hull is not finished yet" and
+  cancelled the click. `AssemblyClickMixin` now limits that check to blocks that can be part of a hull: shipwright's
+  scaffolding (`FrameBlock`), oarlocks and cleats (`AbstractHullSideBlock`). Assembling a hull by sneak-clicking it with
+  an empty hand works as before. Reported on CurseForge by commando_donut.
+- New GameTests (`AssemblyClickTests`) cover both cases.
+
 # Firma: Civilization (Unofficial Port) 1.0.0 for Minecraft 1.21.1 (NeoForge)
 
 First release. An unofficial port by Travelboy22 of Firma: Civilization 1.0.9 (alekiponi) to NeoForge 1.21.1 and

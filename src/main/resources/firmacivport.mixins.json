@@ -21,7 +21,8 @@
     "CompartmentAccessor",
     "CompartmentLifespanMixin",
     "MooringKnotMixin",
-    "MultiCleatMooringKnotMixin"
+    "MultiCleatMooringKnotMixin",
+    "AssemblyClickMixin"
   ],
   "client": [
     "DeckMovementMixin"

@@ -180,6 +180,8 @@ New in this port:
   all nine slots; burning canoes update for every player.
 - Canoe end pieces show correctly while carving; carving works with the saw or axe in either hand.
 - Plain messages when a hull is assembled or not yet finished.
+- Sneak-using a block with an empty hand (for example taking a pot off a TFC fire pit) is no longer taken over by the
+  hull assembly check, which now only runs on scaffolding, oarlocks and cleats.
 
 ## Building from source
 Java 21. The bundled library is built from `alekiships/` automatically:
