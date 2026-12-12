@@ -22,7 +22,8 @@
     "CompartmentLifespanMixin",
     "MooringKnotMixin",
     "MultiCleatMooringKnotMixin",
-    "AssemblyClickMixin"
+    "AssemblyClickMixin",
+    "WindlassHitboxMixin"
   ],
   "client": [
     "DeckMovementMixin"

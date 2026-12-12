@@ -4,11 +4,11 @@ import com.alekiponi.alekiships.client.render.entity.CannonRenderer;
 import com.alekiponi.alekiships.client.render.entity.vehicle.RowboatRenderer;
 import com.alekiponi.alekiships.client.render.entity.vehicle.SloopConstructionRenderer;
 import com.alekiponi.alekiships.client.render.entity.vehicle.SloopRenderer;
-import com.alekiponi.alekiships.client.render.entity.vehicle.vehiclehelper.BlockCompartmentRenderer;
 import com.alekiponi.alekiships.util.CommonHelper;
 import dev.travelboy.firmacivport.client.model.entity.CanoeEntityModel;
 import dev.travelboy.firmacivport.client.model.entity.KayakEntityModel;
 import dev.travelboy.firmacivport.client.render.entity.compartment.BarrelCompartmentRenderer;
+import dev.travelboy.firmacivport.client.render.entity.compartment.LargeVesselCompartmentRenderer;
 import dev.travelboy.firmacivport.client.render.entity.compartment.TFCChestCompartmentRenderer;
 import dev.travelboy.firmacivport.client.render.entity.vehicle.CanoeRenderer;
 import dev.travelboy.firmacivport.client.render.entity.vehicle.KayakRenderer;
@@ -61,6 +61,6 @@ public final class RenderEventHandler {
                 BarrelCompartmentRenderer::new);
 
         event.registerEntityRenderer(FirmacivEntities.LARGE_VESSEL_COMPARTMENT_ENTITY.get(),
-                BlockCompartmentRenderer::new);
+                LargeVesselCompartmentRenderer::new);
     }
 }

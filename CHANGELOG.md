@@ -1,3 +1,14 @@
+# Firma: Civilization (Unofficial Port) 1.0.2 for Minecraft 1.21.1 (NeoForge)
+
+## Fixed
+- The sloop's anchor windlass can be worked by clicking its crank. Its click box was a 0.8 block cube at the hawse,
+  forward of and outboard of the windlass the model draws, so the spool and the crank lever were outside it.
+  `WindlassHitboxMixin` stretches the box aft and inboard over the spool and the crank's full swing and turns it with
+  the boat. The switch itself stays where it was, so the anchor still drops from the same place.
+- An open large vessel in a rowboat no longer shows the seat plank through its open top. Rowboat compartments sit on
+  the seats and the vessel's floor was below the plank; `LargeVesselCompartmentRenderer` draws the open vessel's floor
+  again just above the seat. Sealed vessels and vessels in other boats look as before.
+
 # Firma: Civilization (Unofficial Port) 1.0.1 for Minecraft 1.21.1 (NeoForge)
 
 ## Fixed
